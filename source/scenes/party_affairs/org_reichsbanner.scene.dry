@@ -4,7 +4,7 @@ is-card: true
 tags: party_affairs; antifascism
 view-if: reichsbanner_timer <= 0 and not rb_explode
 card-image: img/reichsbanner.jpg
-on-arrival: month_actions += 1; reichsbanner_timer += 6; rb_militarization_cost = 2 if rb_militancy > 0.1 else rb_militarization_cost = 1; rb_militarization_cost = 3 if rb_militancy > 0.25; streetfighting_active = 1 if (year >= 1930 and far_right_force >= 30 and streetfighting_timer == 0 and not return_to_normalcy and (chancellor != "Schleicher" or schleicher_time < 8)) else streetfighting_active = 0; strife += 1 if streetfighting_active;
+on-arrival: month_actions += 1; reichsbanner_timer += 6; rb_militarization_cost = 2 if rb_militancy > 0.1 else rb_militarization_cost = 1; rb_militarization_cost = 3 if rb_militancy > 0.25; streetfighting_active = 1 if (year >= 1930 and far_right_force >= 30 and streetfighting_timer == 0 and not return_to_normalcy and (chancellor != "Schleicher" or schleicher_time < 8)) else streetfighting_active = 0
 #subtitle: Paramilitary organizing in defense of the republic.
 
 = Reichsbanner
@@ -42,20 +42,20 @@ It is officially associated with the pro-democratic parties --- the <span style=
 choose-if: resources >= rb_militarization_cost
 unavailable-subtitle: Not enough resources ([+ rb_militarization_cost +] needed).
 subtitle: -[+ rb_militarization_cost +] resources
-on-arrival: resources -= rb_militarization_cost; rb_investment += 1; rb_strength += 100; rb_militancy += 0.05; left_strength += 2; left_dissent -= 2; reformist_dissent += 5; spd_militancy += 0.05; workers_spd += 2*(1-dissent); unemployed_spd += 2*(1-dissent); z_relation -= 3 if strife < 5; ddp_relation -= 3 if strife < 5; lvp_relation -= 3 if strife < 5
+on-arrival: resources -= rb_militarization_cost; rb_investment += 1; rb_strength += 100; rb_militancy += 0.05; left_strength += 2; left_dissent -= 2; reformist_dissent += 5; spd_militancy += 0.05; workers_spd += 2*(1-dissent); unemployed_spd += 2*(1-dissent); strife += 1 if streetfighting_active; z_relation -= 3 if strife < 5; ddp_relation -= 3 if strife < 5; lvp_relation -= 3 if strife < 5
 
 Some in our party decry the increasing militarization of the Reichsbanner. They say it is emulating the <span style="color: #3E88B3;">right-wing nationalists</span> or the <span style="color: #700000;">communists</span>, and risks alienating our allies in the centrist parties. On the other hand, more left-leaning radicals are being lured to our organizations, away from the <span style="color: #700000;">communists</span>.
 
 [? if not cvp_leave_reichsbanner and not rb_exit: [? if strife < 5: The [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] decries the militarization of the Reichsbanner, and its members are leaving the <span style="color: #000000;">rep</span><span style="color: #DD0000;">ubl</span><span style="color: #FFCC00;">ican</span> organization. ?][? if strife >= 5: Seeing the strife that has filled Germany's streets, the [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] and [? if not lvp_formed:<span style="color: #D3C24D;">**[+ ddp_name +]**</span>?][? if lvp_formed:<span style="color: #FFCC00;">**LVP**</span>?] seem to be convinced that it is necessary for the Reichsbanner to be militarized, and mute their criticisms. ?] ?]
 
 @battle_1
-view-if: rb_militancy > 0.1 and battle_tested == 0
+view-if: rb_militancy > 0.1 and battle_tested == 0 and streetfighting_active
 on-arrival: rb_militancy += 0.1; sa_strength += 40; rb_strength -= 100; strife += 1; battle_tested = 1;
 
 Many Reichsbanner members are not ready for actual fighting, and thus quit. However, the remainder are toughened as a result. Our confrontations also provide ample recruiting material for the <span style="color: #7A3C00;">Nazi</span> <span style="color: #7A3C00;">**SA**</span>.
 
 @battle_2
-view-if: battle_tested == 1
+view-if: battle_tested == 1 and and streetfighting_active
 on-arrival: rb_militancy += 0.05; sa_strength += 40; rb_strength -= 50; strife += 1;
 
 We continue attacking and harassing <span style="color: #7A3C00;">**SA**</span> forces. This toughens us up, but more people quit, and more people sign up for the <span style="color: #7A3C00;">**SA**</span>.
@@ -96,20 +96,20 @@ achievement: anders_als_die_andern
 
 @if_training
 view-if: iron_front_formed == 1 and streetfighting_active
-on-arrival: rb_militancy += 0.03; rb_strength += 200; sa_strength += 50;
+on-arrival: rb_militancy += 0.03; rb_strength += 200; sa_strength += 50; strife += 1;
 max-visits: 2
 
 As part of the <span style="color: #c00000;">**Iron**</span> <span style="color: #1A1A1A;">**Front**</span>, we are increasing coordination between the Reichsbanner and the unions, and many union members want to become more involved.
 
 @prussian_police_training
 view-if: prussia_leader = "Braun" or prussia_leader = "Rosenfeld" and prussian_police_loyalty > 0.5 and streetfighting_active
-on-arrival: rb_militancy += 0.05; sa_strength += 50; prussian_police_training += 1; 
+on-arrival: rb_militancy += 0.05; sa_strength += 50; prussian_police_training += 1; strife += 1;
 
 The loyal sections of the Prussian police can help train the Reichsbanner.
 
 @peace
 view-if: streetfighting_active
-on-arrival: rb_militancy -= 0.02; rb_strength -= 50; pacifism += 1; 
+on-arrival: rb_militancy -= 0.02; rb_strength -= 50; pacifism += 1; strife += 1;
 
 By not fighting, the strength of the Reichsbanner atrophies. Pacifists in the party are gaining the upper hand.
 
@@ -118,7 +118,7 @@ subtitle: The <span style="color: #8B0000;">RFB</span> will be added to the bala
 choose-if: kpd_relation >= 45
 view-if: kpd_truce == 0 and streetfighting_active
 unavailable-subtitle: The <span style="color: #700000;">KPD</span> is not interested.
-on-arrival: kpd_truce = 1; kpd_relation += 5; rfb_strength += 50; rb_strength += 50; sa_strength += 50; kpd_nazi_urgency += 1 if kpd_nazi_urgency < 0;
+on-arrival: strife += 1; kpd_truce = 1; kpd_relation += 5; rfb_strength += 50; rb_strength += 50; sa_strength += 50; kpd_nazi_urgency += 1 if kpd_nazi_urgency < 0;
 
 We have made at least a temporary truce with the <span style="color: #700000;">**KPD**</span>, so that our respective paramilitaries will stop fighting.
 
@@ -126,7 +126,7 @@ We have made at least a temporary truce with the <span style="color: #700000;">*
 view-if: kpd_truce and kpd_relation >= 50 and iron_front_formed and afa_seen and streetfighting_active
 choose-if: ((rfb_banned or rfb_banned_prussia) and (left_strength + neorevisionist_strength >= reformist_strength + center_strength)) or (not (rfb_banned or rfb_banned_prussia) and (left_strength + neorevisionist_strength >= reformist_strength))
 unavailable-subtitle: [? if not (rfb_banned or rfb_banned_prussia) and left_strength + neorevisionist_strength < reformist_strength: The bulk of the party does not support working with a <span style="color: #700000;">Communist</span> paramilitary?][? if (rfb_banned or rfb_banned_prussia) and left_strength + neorevisionist_strength < reformist_strength + center_strength: The bulk of the party does not support coordinating with what they view a front organization for an illegal <span style="color: #700000;">Communist</span> paramilitary?].
-on-arrival: rb_militancy += 0.05; sa_strength += 50; rfb_militancy += 0.05; rfb_strength += 50; afa_training += 1; kpd_relation += 1; ddp_relation -= 1 if not ddp_in_popular_front or ddp_in_popular_front_prussia; z_relation -= 2 if not in_popular_front or in_popular_front_prussia; dvp_relation -= 3; hindenburg_angry += 2; hindenburg_angry_bruning += 2; ddp_relation -= 1 if rfb_banned or rfb_banned_prussia; z_relation -= 2 if rfb_banned or rfb_banned_prussia; dvp_relation -= 3 if rfb_banned or rfb_banned_prussia; hindenburg_angry += 2 if rfb_banned or rfb_banned_prussia; hindenburg_angry_bruning += 2 if rfb_banned or rfb_banned_prussia; reformist_dissent += 1; reformist_dissent += 2 if rfb_banned or rfb_banned_prussia; center_dissent += 1 if rfb_banned or rfb_banned_prussia; new_middle_spd -= 1*(1-dissent) if not new_middle_conscious and (rfb_banned or rfb_banned_prussia); old_middle_spd -= 1*(1-dissent) if rfb_banned or rfb_banned_prussia; rural_spd -= 1*(1-dissent) if not rural_conscious and (rfb_banned or rfb_banned_prussia); catholics_spd -= 1*(1-dissent) if not (in_popular_front or in_popular_front_prussia) and (rfb_banned or rfb_banned_prussia);
+on-arrival: strife += 1; rb_militancy += 0.05; sa_strength += 50; rfb_militancy += 0.05; rfb_strength += 50; afa_training += 1; kpd_relation += 1; ddp_relation -= 1 if not ddp_in_popular_front or ddp_in_popular_front_prussia; z_relation -= 2 if not in_popular_front or in_popular_front_prussia; dvp_relation -= 3; hindenburg_angry += 2; hindenburg_angry_bruning += 2; ddp_relation -= 1 if rfb_banned or rfb_banned_prussia; z_relation -= 2 if rfb_banned or rfb_banned_prussia; dvp_relation -= 3 if rfb_banned or rfb_banned_prussia; hindenburg_angry += 2 if rfb_banned or rfb_banned_prussia; hindenburg_angry_bruning += 2 if rfb_banned or rfb_banned_prussia; reformist_dissent += 1; reformist_dissent += 2 if rfb_banned or rfb_banned_prussia; center_dissent += 1 if rfb_banned or rfb_banned_prussia; new_middle_spd -= 1*(1-dissent) if not new_middle_conscious and (rfb_banned or rfb_banned_prussia); old_middle_spd -= 1*(1-dissent) if rfb_banned or rfb_banned_prussia; rural_spd -= 1*(1-dissent) if not rural_conscious and (rfb_banned or rfb_banned_prussia); catholics_spd -= 1*(1-dissent) if not (in_popular_front or in_popular_front_prussia) and (rfb_banned or rfb_banned_prussia);
 
 <span style="color: #700000;">Antifaschistische</span> <span style="color: #c00000;">Aktion</span> has [? if afa_training == 1:begun?][? if afa_training >= 1:continued?] conducting joint training operations with the <span style="color: #c00000;">Iron</span> <span style="color: #1A1A1A;">Front</span>.
 
@@ -136,17 +136,18 @@ The <span style="color: #000000;">bourgeois</span> parties [? if not (rfb_banned
 view-if: (not kpd_truce or kpd_relation < 50) and iron_front_formed and afa_seen and streetfighting_active
 choose-if: ((rfb_banned or rfb_banned_prussia) and (left_strength + neorevisionist_strength >= reformist_strength + center_strength)) or (not (rfb_banned or rfb_banned_prussia) and (left_strength + neorevisionist_strength >= reformist_strength))
 unavailable-subtitle: [? if not (rfb_banned or rfb_banned_prussia) and left_strength + neorevisionist_strength < reformist_strength: The bulk of the party does not support working with a <span style="color: #700000;">Communist</span> paramilitary?][? if (rfb_banned or rfb_banned_prussia) and left_strength + neorevisionist_strength < reformist_strength + center_strength: The bulk of the party does not support coordinating with what they view a front organization for an illegal <span style="color: #700000;">Communist</span> paramilitary?].
+on-arrival: strife += 1
 
 Perhaps expectedly, the <span style="color: #700000;">Communists</span> laughed in <span style="color: #c00000;">our</span> face.
 
 @protect_strikes
-on-arrival: worker_spd += 2*(1-dissent); worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 100; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 200; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 300; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 400; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 500; interior_police_loyalty *= 0.9; prussian_police_loyalty *= 0.9; kpd_relation += 2*(1-dissent); dvp_relation -= 5; lvp_relation -= 5 if lvp_right > lvp_left; hindenburg_angry += 5; strife += 1 if streetfighting_active; left_dissent -= 5; reformist_dissent -= 5; center_dissent -= 10; neorevisionist_dissent -= 10; labor_dissent -= 10;
+on-arrival: strife += 1; worker_spd += 2*(1-dissent); worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 100; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 200; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 300; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 400; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 500; interior_police_loyalty *= 0.9; prussian_police_loyalty *= 0.9; kpd_relation += 2*(1-dissent); dvp_relation -= 5; lvp_relation -= 5 if lvp_right > lvp_left; hindenburg_angry += 5; strife += 1 if streetfighting_active; left_dissent -= 5; reformist_dissent -= 5; center_dissent -= 10; neorevisionist_dissent -= 10; labor_dissent -= 10;
 
 We deploy Reichsbanner members to protect striking workers from police and strikebreakers, aiming to keep hostilities to a minimum. The workers are grateful for our assistance, but the representatives of bourgeois, of course, disapprove of this course of action.
 
 @hostile_rally
 view-if: streetfighting_active and strife >= 4
-on-arrival: strife += 1; {!
+on-arrival: strife += 1; {! 
 Q.strife_size = 0;
 Q.strife_size += Q.sa_militancy*0.8;
 Q.strife_size += Q.sh_militancy/2;
@@ -155,6 +156,8 @@ Q.strife_size += Q.reichsbanner_militancy/4;
 Q.strife_size += Q.strife / 50;
 if (Q.year == 1930) Q.strife_size = Q.strife_size / 2;
 Q.strife_size *= 6;
+
+//basically applies half a year of strife-induced political shift
 
 Q.max_workers_para = 10;
 Q.max_unemployed_para = 10; 
@@ -354,7 +357,7 @@ if (Q.far_right_paramilitary && Q.year >= 1930 && !Q.streetfighting_joever) {
 }
 !}
 
-We hold a militarized rally, demonstrating our willingness to commit to violence if necessary. Other paramilitaries respond in kind. The 
+We hold a militarized rally, demonstrating our willingness to commit to violence if necessary. Other paramilitaries respond in kind.
 
 @wage_war
 view-if: rubicon or nsdap_normalized >= 0.4
@@ -366,3 +369,5 @@ Are you sure?
 
 @wage_war_2
 go-to: civil_war
+
+[? if rubicon and nsdap_normalized < 0.4: We accuse Hindenburg of what amounts to a self-coup and demand his immediate resignation as well as that of the incumbent chancellor. Of course, Hindenburg interprets this as a <span style="color: #c00000;">socialist</span> coup, but given the current tensions nobody bothers to listen before the bullets start truly flying. ?][? if nsdap_normalized >= 0.4: With the concentration of power in <span style="color: #7A3C00;">Nazi</span> hands, we have to accept that the only working solution is to fight them on the streets. ?]
