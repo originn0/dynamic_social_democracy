@@ -9,7 +9,7 @@ on-arrival: month_actions += 1; reichsbanner_timer += 6; rb_militarization_cost 
 
 = Reichsbanner
 
-The *Reichsbanner* <span style="color: #000000;"><b><i>Schwarz</i></b></span>-<span style="color: #DD0000;"><b><i>Rot</i></b></span>-<span style="color: #FFCC00;"><b><i>Gold</i></b></span> is a mass organization for the defense of the Republic against the extremists who threaten it. [? if rb_militancy <= 0.1: Some would call it a paramilitary, although currently it is hardly any sort of military. ?][? if (rb_militancy > 0.1) and (rb_militancy <= 0.25): Recently, the Reichsbanner became more militarized, although other, more radicalized organizations, are still better equipped. ?][? if (rb_militancy > 0.25) and (rb_militancy <= 0.5): While no army, it is definitely no longer an organization committed to non-violent defence. ?][? if rb_militancy > 0.5: Our detractors accuse it of being a <span style="color: #c00000">socialist</span> militia, and from a certain perspective, they're not that wrong. ?]
+The *Reichsbanner* <span style="color: #000000;"><b><i>Schwarz</i></b></span>-<span style="color: #DD0000;"><b><i>Rot</i></b></span>-<span style="color: #FFCC00;"><b><i>Gold</i></b></span> is a mass organization for the defense of the Republic against the extremists who threaten it. [? if rb_militancy <= 0.1: Some would call it a paramilitary, although currently it is hardly any sort of military. ?][? if (rb_militancy > 0.1) and (rb_militancy <= 0.25): Recently, the Reichsbanner became more militarized, although other, more radicalized organizations, are still better equipped. ?][? if (rb_militancy > 0.25) and (rb_militancy <= 0.5): While no army, it is definitely no longer an organization committed to non-violent defence. ?][? if rb_militancy > 0.5: Our detractors accuse it of being a <span style="color: #c00000">socialist</span> militia, and from a certain perspective, they're not that wrong. ?][? if women_in_rb: In an extraordinary move, we chose to open membership to women as full-fledged members of specialized units. ?]
 
 It is officially associated with the pro-democratic parties --- the <span style="color: #c00000;">**SPD**</span>, [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?], and <span style="color: #D3C24D;">**[+ ddp_name +]**</span>, but by far the largest component is with the <span style="color: #c00000;">**SPD**</span>.
 
@@ -19,7 +19,7 @@ It is officially associated with the pro-democratic parties --- the <span style=
 
 - @militant: Fund more military-style training and equipment for the Reichsbanner.
 - @cut_rb: Cut funding for the Reichsbanner.
-- @women_rb
+- @women_rb: Allow women to join the Reichsbanner.
 - @battle_1: Test our defense units in battle against the <span style="color: #7A3C00;">fascists</span>!
 - @battle_2: Continue attacking the <span style="color: #7A3C00;">fascists</span>!
 - @battle_rfb: Maybe we could attack the <span style="color: #700000;">RFB</span> instead?
@@ -79,7 +79,6 @@ on-arrival: resources += 1; rb_strength -= 100; rb_militancy -= 0.05; left_stren
 Cutting resources to the Reichsbanner causes a drop in the membership, and leads some would-be members to join the <span style="color: #700000;">Communists</span> instead.
 
 @women_rb
-title: Allow women to join the Reichsbanner.
 subtitle: -1 resources - This might cause a backlash from existing members.
 unavailable-subtitle: [? if resources <= 0: Not enough resources. ?][? if not sender_advisor: Someone like Toni Sender is necessary to make this look sensible. ?]
 choose-if: resources > 0 and sender_advisor == 1
