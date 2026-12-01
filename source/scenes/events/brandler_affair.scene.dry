@@ -1,0 +1,33 @@
+title: Another crisis in the <span style="color: #700000;">**KPD**</span>!
+subtitle: <span style="color: #C43988;">Brandler</span> vindicated?
+new-page: true
+view-if: kpo_local_win
+max-visits: 1
+on-arrival: brandler_affair_seen = 1
+tags: event
+
+= Crisis in the KPD
+
+Following the gains made by the <span style="color: #C43988;">KPO</span> in the recent elections, the <span style="color: #700000;">**KPD**</span> has struggled to grappple with the unexpected success of <span style="color: #C43988;">Heinrich Brandler</span>'s <span style="color: #C43988;">Right Opposition</span>.
+
+While their leadership purged much of its <span style="color: #700000;">conciliator</span> and <span style="color: #C43988;">brandlerite</span> elements, it would appear even the remaining <span style="color: #700000;">stalinists</span> have begun to worry about losing their position as the party of the <span style="color: #700000;">revolutionary</span> <span style="color: #9B0000;">left</span> .
+
+- @stalinist
+- @conciliator
+
+@conciliator
+title: The <span style="color: #700000;">KPD</span> decides
+view-if: kpd_relation >= 50 and soviet_relation >= 3
+on-arrival: kpd_leader = "Conciliators"; communist_coalition += 3; kpd_relation += 10*(1-dissent); left_strength += 5; left_dissent -= 8; pro_republic += (kpd_votes / 2); kpd_nazi_urgency += 1 if kpd_nazi_urgency < 0;
+
+Surprisingly, the <span style="color: #700000;">KPD</span> have voted to reorganize its leadership, and even more surprisingly, among its new leadership are <span style="color: #700000;">Arthur Ewert</span>, <span style="color: #700000;">Hugo Eberlein</span>, and <span style="color: #700000;">Ernst Meyer</span>.
+
+[? if comintern_seen: Our spies and contacts amongst the communists have informed us that the order to include the <span style="color: #700000;">conciliators</span> in leadership had come from <span style="color: #8B0000;">Stalin</span> himself. It would appear even the Red Tsar has his limits. ?]
+[? if not comintern_seen: <span style="color: #8B0000;">Stalin</span> has been unusually silent... ?]
+
+@stalinist
+title: The <span style="color: #700000;">KPD</span> decides
+view-if: kpd_relation < 50 or soviet_relation < 3
+on-arrival: kpd_relation -= 10; workers_kpd -= 4; unemployed_kpd -= 4
+
+The <span style="color: #700000;">KPD</span> leadership have purged yet more of their dissenting elements and are redoubling their efforts in countering the surgent <span style="color: #C43988;">KPO</span>.
