@@ -503,6 +503,8 @@ Q.vrp_saxony_elections_vote = (Q.vrp_saxony_elections_vote != undefined ? parseF
 Q.kpo_saxony_elections_vote = (Q.kpo_saxony_elections_vote != undefined ? parseFloat(Q.kpo_saxony_elections_vote.toFixed(1)) : 0);
 Q.kpd_saxony_elections_vote = (Q.kpd_saxony_elections_vote != undefined ? parseFloat(Q.kpd_saxony_elections_vote.toFixed(1)) : 0);
 Q.aspd_saxony_elections_vote = (Q.aspd_saxony_elections_vote != undefined ? parseFloat(Q.aspd_saxony_elections_vote.toFixed(1)) : 0);
+Q.sapd_saxony_elections_vote = (Q.sapd_saxony_elections_vote != undefined ? parseFloat(Q.sapd_saxony_elections_vote.toFixed(1)) : 0);
+Q.srpd_saxony_elections_vote = (Q.srpd_saxony_elections_vote != undefined ? parseFloat(Q.srpd_saxony_elections_vote.toFixed(1)) : 0);
 Q.spd_saxony_elections_vote = (Q.spd_saxony_elections_vote != undefined ? parseFloat(Q.spd_saxony_elections_vote.toFixed(1)) : 0);
 Q.vnr_saxony_elections_vote = (Q.vnr_saxony_elections_vote != undefined ? parseFloat(Q.vnr_saxony_elections_vote.toFixed(1)) : 0);
 Q.csvd_saxony_elections_vote = (Q.csvd_saxony_elections_vote != undefined ? parseFloat(Q.csvd_saxony_elections_vote.toFixed(1)) : 0);
@@ -768,7 +770,7 @@ Moderate Coalition ([? if aspd_r_saxony: <span style="color: #fe9e00;">**ASPD**<
 
 [? if saxony_no_majority_2: Right-wing Coalition ([? if z_r_saxony: <span style="color: #000000;">**[+ z_party_name +]**</span> + ?][? if not lvp_formed: <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + <span style="color: #b8996f;">**WP**</span> + <span style="color: #0075EB;">**VRP**</span>[? if kvp_formed:&nbsp;+ <span style="color: #0087DC;">**KVP**</span>?] + <span style="color: #11DD11;">**SLV**</span> + <span style="color: #3E88B3;">**DNVP**</span> + <span style="color: #7A3C00;">**NSDAP**</span>): [+ true_bourgeois_coalition_saxony +]% ?]
 
-[? if kpo_r_thuringia > 0: Somehow, the <span style="color: #C43988;">**KPO**</span> has managed to secure an actual delegation in the Thuringian landtag? [? if kpd_leader != "Thälmann":The ?]<span style="color: #700000;">[+kpd_leader+]</span> won't like this...?]
+[? if kpo_r_saxony > 0: Somehow, the <span style="color: #C43988;">**KPO**</span> has managed to secure an actual delegation in the Thuringian landtag? [? if kpd_leader != "Thälmann":The ?]<span style="color: #700000;">[+kpd_leader+]</span> won't like this...?]
 
 @saxony_coalition_menu
 on-arrival: {!
