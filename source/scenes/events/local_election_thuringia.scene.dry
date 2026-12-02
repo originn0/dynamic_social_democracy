@@ -255,8 +255,8 @@ if (Q.sapd_formed) {
             kpo_socialism = 100;
         } 
 
-        let kpo_share = ((Q.kpo_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
-        let sapd_share = ((Q.pro_republic - Q.kpo_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
+        let kpo_share = ((kpo_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
+        let sapd_share = ((Q.pro_republic - kpo_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
 
         if (kpo_share >= 0.0) {
             Q.kpo_thuringia_elections_vote += kpo_share * Q.sapd_thuringia_elections_vote;
@@ -280,8 +280,8 @@ if (Q.sapd_formed) {
             kpd_socialism = 100;
         } 
 
-        let kpd_share = ((Q.kpd_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
-        let sapd_share = ((Q.pro_republic - Q.kpd_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
+        let kpd_share = ((kpd_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
+        let sapd_share = ((Q.pro_republic - kpd_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
 
         if (kpd_share >= 0.0) {
             Q.kpd_thuringia_elections_vote += kpd_share * Q.sapd_thuringia_elections_vote;
