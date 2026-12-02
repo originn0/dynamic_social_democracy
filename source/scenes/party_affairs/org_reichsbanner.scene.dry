@@ -2,9 +2,9 @@ title: Reichsbanner
 new-page: true
 is-card: true
 tags: party_affairs; antifascism
-view-if: reichsbanner_timer <= 0 and not rb_explode
+view-if: org_reichsbanner_timer <= 0 and not rb_explode
 card-image: img/reichsbanner.jpg
-on-arrival: month_actions += 1; reichsbanner_timer += 6; rb_militarization_cost = 2 if rb_militancy > 0.1 else rb_militarization_cost = 1; rb_militarization_cost = 3 if rb_militancy > 0.25; streetfighting_active = 1 if (year >= 1930 and far_right_force >= 30 and streetfighting_timer == 0 and not return_to_normalcy and (chancellor != "Schleicher" or schleicher_time < 8)) else streetfighting_active = 0
+on-arrival: month_actions += 1; org_reichsbanner_timer += 6; rb_militarization_cost = 2 if rb_militancy > 0.1 else rb_militarization_cost = 1; rb_militarization_cost = 3 if rb_militancy > 0.25; streetfighting_active = 1 if (year >= 1930 and far_right_force >= 30 and streetfighting_timer == 0 and not return_to_normalcy and (chancellor != "Schleicher" or schleicher_time < 8)) else streetfighting_active = 0
 #subtitle: Paramilitary organizing in defense of the republic.
 
 = Reichsbanner
