@@ -56,5 +56,5 @@ title: Workers' Cooperatives
 subtitle: Direct our associated workers' cooperatives.
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if cooperatives == 0: We need to actually pass legislation helping cooperatives first. ?]
 choose-if: advisor_action_timer == 0 and cooperatives > 0
-on-arrival: advisor_action_timer = 6; coops_timer -= 6; last_advisor_action = 1
+on-arrival: advisor_action_timer = 6; org_coops_timer -= 6; last_advisor_action = 1
 go-to: org_coops
