@@ -318,8 +318,13 @@ Q.vnr_saxony_elections_vote = Q.other_saxony_elections_vote*vnr_share;
 Q.vnr_r_saxony = Q.other_r_saxony*vnr_share;
 
 if (Q.kpd_leader == "Thälmann") {
-    Q.kpo_saxony_elections_vote = Q.kpd_saxony_elections_vote*0.04
+    Q.kpo_saxony_elections_vote = Q.kpd_saxony_elections_vote*0.04;
     Q.kpd_saxony_elections_vote -= Q.kpo_saxony_elections_vote;
+    if (Q.wittorf_exposed) {
+        let kpo_wittorf = Q.kpd_saxony_elections_vote*0.01;
+        Q.kpo_saxony_elections_vote += kpo_wittorf;
+        Q.kpd_saxony_elections_vote -= kpo_wittorf;
+    }
 }
 
 if (Q.sapd_formed) {
@@ -362,10 +367,16 @@ if (Q.sapd_formed) {
             Q.kpd_saxony_elections_vote += kpd_share * Q.sapd_saxony_elections_vote;
             Q.sapd_saxony_elections_vote += sapd_share * Q.sapd_saxony_elections_vote;
         } else {
-            Q.kpd_saxony_elections_vote += kpd_share * Q.kpd_saxony_elections_vote;
             Q.sapd_saxony_elections_vote += sapd_share * Q.kpd_saxony_elections_vote;
+            Q.kpd_saxony_elections_vote += kpd_share * Q.kpd_saxony_elections_vote;
         }
     }
+} else {
+     if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
+        let kpo_share = ((Q.pro_republic / 100) + (Q.kpd_relation / 100)) / 100;
+        Q.kpo_saxony_elections_vote += kpd_share * Q.kpd_saxony_elections_vote;
+        Q.kpd_saxony_elections_vote -= kpd_share * Q.kpd_saxony_elections_vote;
+     }
 }
 
 if (Q.sapd_r_saxony < 1.3) Q.sapd_r_saxony = 0;
