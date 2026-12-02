@@ -2,9 +2,9 @@ title: Workers' Cooperatives
 new-page: true
 is-card: true
 tags: party_affairs
-view-if: coops_timer <= 0 and cooperatives >= 1
+view-if: org_coops_timer <= 0 and cooperatives >= 1
 card-image: img/Mann_der_Arbeit.jpg
-on-arrival: month_actions += 1; coops_timer += 6; coops_potency = cooperatives; coops_potency += works_councils/3; coops_potency += socializations/2; coops_potency += 0.5 if working_hours; coops_potency += 0.5 if working_hours >= 2; coops_potency += 1 if state_buyer; eco_factor = economic_growth/5; eco_factor = 0.1 if eco_factor < 0.1; eco_factor = 2 if eco_factor > 2; eco_factor *= coops_potency;
+on-arrival: month_actions += 1; org_coops_timer += 6; coops_potency = cooperatives; coops_potency += works_councils/3; coops_potency += socializations/2; coops_potency += 0.5 if working_hours; coops_potency += 0.5 if working_hours >= 2; coops_potency += 1 if state_buyer; eco_factor = economic_growth/5; eco_factor = 0.1 if eco_factor < 0.1; eco_factor = 2 if eco_factor > 2; eco_factor *= coops_potency;
 
 #subtitle: Directing our workers' cooperatives.
 
