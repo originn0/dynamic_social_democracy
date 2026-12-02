@@ -44,3 +44,11 @@ Juchacz's strategies for organizing women are aimed at working-class housewives,
 
 [? if ((spd_r < 50) and not bdf_cooperation) : Unfortunately, women still disproportionately support the bourgeois parties. ?]
 
+@org_women_
+title: Frauenbüro
+subtitle: Direct our women's organization.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer == 0
+on-arrival: advisor_action_timer = 6; socfem_timer -= 6; last_advisor_action = 1
+go-to: org_socfem
+
