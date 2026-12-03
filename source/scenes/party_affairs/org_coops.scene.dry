@@ -12,36 +12,35 @@ on-arrival: month_actions += 1; org_coops_timer += 6; coops_potency = cooperativ
 
 A key part of the <span style="color: #c00000;">social democratic</span> platform is that workers should have more control over the economy. This can be done either directly at the enterprise level, by giving works councils greater influence over management, or indirectly via the democratic government, by acquiring key industries from the capitalist class and placing them under democratic control.
 
-We have passed policy to stimulate cooperative enterprises, and it's bearing fruit. What should we do with the surplus?
+We have passed policy to stimulate <span style="color: #9b0000;">cooperative</span> enterprises, and it's bearing fruit. What should we do with the surplus?
 
 What shall we do?
 
 - @party: We could direct some of that surplus to party coffers.
 - @unions: We could direct some of that surplus to our union organizations.
 - @payouts: Direct the surplus value where it belongs --- the wages.
-- @unemployment: Direct the money to AWO, to help the unemployed to get back on their feet.
+- @unemployment: Direct the money to *Die Arbeiterwohlfahrt*, to help the unemployed to get back on their feet.
 - @return: Nothing, for now.
 - @easy_discard
 - @cancel_advisor_action
 
-
 @party
 choose-if: coops_party_surplus < coops_potency
-unavailable-subtitle: We should probably expand our cooperatives more before cashing out.
+unavailable-subtitle: We should probably expand our <span style="color: #9b0000;">cooperatives</span> more before cashing out.
 on-arrival: resources += 1; coops_party_surplus += 1
 
-Cooperatives' surplus value can be used in several ways, and we collect some of it for party use to fund our further operations. 
+<span style="color: #9b0000;">Cooperatives</span>' surplus value can be used in several ways, and we collect some of it for party use to fund our further operations. 
 
 @unions
 view-if: not unions_independent
 on-arrival: labor_dissent -= 8; workers_spd += 5*(1-dissent); new_middle_spd += 2*(1-dissent); new_middle_spd += 2*(1-dissent) if new_middle_conscious; rural_spd += 2*(1-dissent) if rural_conscious; strike_potency += 0.05
 
-We direct the cooperatives' surplus to our union network to boost funding, benefits, and --- just in case --- strike fund coffers.
+We direct the <span style="color: #9b0000;">cooperatives</span>' surplus to our union network to boost funding, benefits, and --- just in case --- strike fund coffers.
 
 @payouts
 on-arrival: workers_spd += 2*eco_factor*(1-dissent); new_middle_spd += 2*eco_factor*(1-dissent); rural_spd += 1*eco_factor*(1-dissent); old_middle_spd += 0.5*eco_factor*(1-dissent); center_dissent -= 5; left_dissent -= 5; reformist_dissent -= 5; labor_dissent -= 5; neorevisionist_dissent -= 5
 
-We advise the cooperatives to distribute the surplus value: raise wages and lower prices. This course of action is universally approved by all wings of our party.
+We advise the <span style="color: #9b0000;">cooperatives</span> to distribute the surplus value: raise wages and lower prices. This course of action is universally approved by all wings of our party.
 
 @unemployment
 on-arrival: workers_aid += 1; unemployed_spd += 5*(1 - dissent); workers_spd += 3*(1-dissent); workers_spd += 2*(1-dissent) if black_thursday_seen;
