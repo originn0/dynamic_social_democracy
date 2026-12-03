@@ -1,0 +1,82 @@
+title: A Social Democratic Life
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: org_culture_timer <= 0
+card-image: img/sangerbund.jpg
+on-arrival: month_actions += 1; org_culture_timer += 6; cultural_factor = 9-(2*cultural_organizations); cultural_factor = 3 if cultural_factor < 3; edu_soc_progress = 0; edu_soc_progress += 0.5 if nationalization_adopted; edu_soc_progress += nationalization_progress+(0.5*socializations)+(0.5*works_councils);
+#subtitle: Setting the direction for our sports leagues, educational, and cultural programs.
+
+= A Social Democratic Life
+
+It is not enough for the <span style="color: #c00000;">**SPD**</span> to solely be a political party. The Worker Singer's League, Worker's Sports, and our schools and libraries are crucial to our members' lives. By funding and sustaining these organizations, we raise the quality of leisure time assured by the eight-hour working day; furthermore, funding these organizations makes our members more committed to the party, even when our policies might not be to their liking. [? if cultural_organizations >= 1: We have already invested a certain amount of resources in our cultural organizations. ?]
+
+Our workers' sports association, *Arbeiter-Turn- und Sportbund,* is open to all <span style="color: #c00000;">socialist</span> workers, [? if sports_balance == 0: although it is committed to a reformist course and has expelled its more <span style="color: #700000;">revolutionary</span>-minded members. ?][? if sports_balance == -1: and has reintegrated the more <span style="color: #700000;">revolution</span>-minded members that it has formerly expelled. ?][? if sports_balance == 1: and has loosened its prohibition on association with bourgeois-minded sports' clubs. ?]
+
+[? if sa_strength > 500 : It might, however, feel frivolous to spend time on sports and choirs when the <span style="color: #7A3C00;">fascists</span> are murdering us in the streets. ?]
+
+What shall we do?
+
+- @invest: Invest more money into our cultural organizations.
+- @sports_right_1: Lift the prohibition on exhibition matches.
+- @sports_left_1: Repair our connections with breakaway <span style="color: #700000;">communist</span>-associated clubs.
+- @sports_iron_front: Tighten the associations between ATSB and the <span style="color: #c00000;">**Iron**</span> <span style="color: #1A1A1A;">**Front**</span>.
+- @edu_dem: Hold lectures on democracy, <span style="color: #808080;">reaction</span>, and the value of the <span style="color: #000000;">rep</span><span style="color: #DD0000;">ubl</span><span style="color: #FFCC00;">ican</span> system.
+- @edu_pac: Hold lectures on pacifism, <span style="color: #3E88B3;">nationalism</span>, the history of the Great War, and the stab-in-the-back myth.
+- @edu_soc: Hold lectures on <span style="color: #c00000;">socialism</span>, <span style="color: #9B0000;">Marxist</span> theory, and class struggle.
+- @return: Nothing, for now.
+- @easy_discard
+
+@invest
+subtitle: -1 resources
+choose-if: resources > 0
+unavailable-subtitle: [? if resources <= 0: Not enough resources. ?]
+on-arrival: resources -= 1; cultural_organizations += 1; left_dissent -= cultural_factor; center_dissent -= cultural_factor; labor_dissent -= cultural_factor; reformist_dissent -= cultural_factor; neorevisionist_dissent -= cultural_factor
+
+Our cultural programs have[? if cultural_organizations >= 2: further ?]expanded their reach and membership. [? if cultural_organizations >= 2: While still effective at mollifying dissenting members, there's only so much that funding these cultural programs can do to temper a disagreement caused by policy. ?]
+
+@sports_right_1
+subtitle: This is favoured by reformist-minded members of the party.
+unavailable-subtitle: We need a non-<span style="color: #c00000;">socialist</span> team to play against.
+view-if: sports_balance == 0
+choose-if: (z_relation >= 45) or ((ddp_relation >= 45) and not lvp_formed) or (lvp_formed and (lvp_relation >= 45) and (lvp_ideology == "Left"))
+on-arrival: sports_balance = 1; left_dissent += 10; reformist_dissent -= 10; workers_spd += (4+cultural_organizations)*(1-dissent); new_middle_spd += (1+cultural_organizations)*(1-dissent); old_middle_spd += (1+cultural_organizations)*(1-dissent); rural_spd += (cultural_organizations)*(1-dissent); z_relation += 5*(1-dissent) if z_relation >= 45; ddp_relation += 5*(1-dissent) if ddp_relation >= 45; lvp_relation += 5*(1-dissent) if ((lvp_relation >= 45) and (lvp_ideology == "Left")); rb_militancy += 0.01;
+
+Historically, <span style="color: #c00000;">socialist</span> and bourgeois organizations had little contact due to ideological conflicts as well as mutually imposed prohibitions on interactions, and **ATSB** explicitly discouraged exhibition matches against bourgeois parties. However, given our relations with our historical partners, we may specifically arrange a few matches with them.
+
+The left wing of our party is demonstrably unhappy, but we make inroads into those dissatisfied with the competitive character of bourgeois sport.
+
+@sports_left_1
+subtitle: This is favoured by left-minded members of the party.
+unavailable-subtitle: We cannot reasonably expect the <span style="color: #700000;">**KPD**</span> to consent to this.
+view-if: sports_balance == 0
+choose-if: kpd_relation >= 45
+on-arrival: sports_balance = -1; left_dissent -= 10; reformist_dissent += 10; workers_spd += (7+cultural_organizations)*(1-dissent); unemployed_spd += (4+cultural_organizations)*(1-dissent); z_relation -= 5; ddp_relation -= 5; dvp_relation -= 5; lvp_relation -= 5; kpd_relation += 8*(1-dissent); rb_militancy += 0.03; communist_coalition += 1
+
+We publically apologize for expelling the <span style="color: #700000;">communist</span>-aligned members from **ATSB** over their demands to commit to a <span style="color: #700000;">revolutionary</span> course, and reiterate that **ATSB** is open to any and all workers who share our <span style="color: #c00000;">socialist</span> values. While this does not mend all the damage, the <span style="color: #700000;">**KPD**</span> appreciates the gesture and approves of reintegration.
+
+@sports_iron_front
+subtitle: -1 resources
+choose-if: resources > 0
+view-if: iron_front_formed == 1
+unavailable-subtitle: [? if resources <= 0: Not enough resources. ?]
+on-arrival: resources -= 1; rb_strength += 100+(50*cultural_organizations); rb_militancy += 0.01+(0.005*cultural_organizations); nationalism -= cultural_organizations*(1-dissent); pro_republic += cultural_organizations*(1-dissent)
+
+We incentivize more people to sign up for the <span style="color: #c00000;">**Iron**</span> <span style="color: #1A1A1A;">**Front**</span>, rallying them to stand in solidarity against the <span style="color: #7A3C00;">far</span>-[? if dnvp_ideology == "Radical": <span style="color: #3E88B3;">right</span>?][? if dnvp_ideology == "Moderate": <span style="color: #003755;">right</span>?].
+
+@edu_dem
+on-arrival: democratization += 1; pro_republic += (1+(0.5*cultural_organizations))*(1-dissent); workers_spd += (2+(0.5*cultural_organizations))*(1-dissent); unemployed_spd += (1+(0.5*cultural_organizations))*(1-dissent); new_middle_spd += (2+(0.5*cultural_organizations))*(1-dissent);
+
+Our lectures cover historical development of society and the gradual progression towards democracy, framing <span style="color: #808080;">monarchy</span> as a system incapable of adequately responding to the challenges of the modern world, as well as highlighting the achievements of our democratizing policy.
+
+@edu_pac
+on-arrival: pacifism += 1; nationalism -= (2+(0.5*cultural_organizations)*(1+stab_in_the_back_rewrite))*(1 - dissent); workers_spd += (2+(0.5*cultural_organizations)+stab_in_the_back_rewrite)*(1 - dissent); unemployed_spd += (1+(0.5*cultural_organizations)+stab_in_the_back_rewrite)*(1-dissent); new_middle_spd += (2+(0.5*cultural_organizations)+stab_in_the_back_rewrite)*(1-dissent);
+
+Our lectures cover stories of survivors of the Great War, as well as the history of the stab-in-the-back myth, its perpetrators and beneficiaries. While Hindenburg's personality cult is hard to challenge, it is still tainted by past association with Erich Ludendorff, his quartermeister general responsible for participation in two putsches and several paganist publications too odious for the generally (even if only nominally) <span style="color: #000000;">Christian</span> public.
+
+@edu_soc
+on-arrival: socialism += (1+(0.5*cultural_organizations))*(1-dissent); workers_spd += (1+edu_soc_progress+(0.5*cultural_organizations))*(1-dissent); unemployed_spd += (1+(0.5*edu_soc_progress)+(0.5*cultural_organizations))*(1-dissent); rural_spd += (1+(0.25*edu_soc_progress)+(0.5*cultural_organizations)) if rural_conscious == 1; new_middle_spd += (1+(0.25*edu_soc_progress)+(0.5*cultural_organizations)) if new_middle_conscious == 1;
+
+Our lectures cover both <span style="color: #9B0000;">Marxist</span> theory and philosophy necessary to understand its historical development, as well as their practical applications and the achievements of the <span style="color: #c00000;">socialist</span> movement worldwide. [? if (new_middle_conscious or rural_conscious): Aside from proletarian workers, our lectures also attract others who work for a living. ?]
+
+[? if edu_soc_progress > 0: Our messaging is more effective thanks to our accomplishments to democratize the economy while in government. ?]

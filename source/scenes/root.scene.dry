@@ -718,9 +718,13 @@ Q.moderate_plan_progress = 0;
 // European Union negotiation process
 Q.eu = 0;
 Q.eu_progress = 0;
+//foreign investment
+Q.investment_west_count = 0;
+Q.investment_east_count = 0;
 // science/education
 Q.science = 0;
 Q.education_science = 0;
+Q.socialist_education = 0; 
 
 // Tax rates relative to 1928 baseline
 Q.lower_tax_rates = 0;
@@ -743,10 +747,11 @@ Q.n_advisors = 3;
 Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'fundraising', 'ideology',
     'inter_party_relationships', 'international_relations',
-    'iron_front', 'media', 'enemies',
-    'party_organizations', 'rally', 'reichsbanner',
+    'iron_front', 'enemies',
+    'party_organizations', 'rally',
     'shuffle_leadership', 'streetfighting', 'peoples_party',
-    'party_disunity',
+    'party_disunity', 
+    'org_coops', 'org_culture', 'org_media', 'org_reichsbanner', 'org_socfem', 'org_welfare', 'org_youth', 
     // govt
     'agricultural_policy', 'domestic_enemies', 'fiscal_policy',
     'foreign_policy', 'judiciary', 'labor_affairs', 'military_policy',
@@ -755,7 +760,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'war_guilt', 'womens_rights', 'economic_democracy',
     'dealing_with_toleration',
     'constitutional_reform', 'labor_rights', 'spd_government_burden',
-    'education_science', 'curriculum',
+    'education_science', 'curriculum', 'economic_investment',
     // events
     'emergency_cuts', 'unemployment_insurance',
     'sa_ban', 'sh_ban', 'papen_chancellor', 'schleicher_chancellor',
@@ -769,10 +774,10 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
 Q.rubicon_timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'fundraising', 'ideology',
     'inter_party_relationships', 'international_relations',
-    'iron_front', 'media', 'enemies',
-    'party_organizations', 'rally', 'reichsbanner',
+    'iron_front', 'enemies',
+    'party_organizations', 'rally', 
     'shuffle_leadership', 'streetfighting', 'peoples_party',
-    'party_disunity',
+    'org_coops', 'org_culture', 'org_media', 'org_reichsbanner', 'org_socfem', 'org_welfare', 'org_youth', 
     // govt
     'agricultural_policy', 'domestic_enemies', 'fiscal_policy',
     'foreign_policy', 'judiciary', 'labor_affairs', 'military_policy',
@@ -781,7 +786,7 @@ Q.rubicon_timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'war_guilt', 'womens_rights', 'economic_democracy',
     'dealing_with_toleration',
     'constitutional_reform', 'labor_rights', 'spd_government_burden',
-    'education_science', 'curriculum',
+    'education_science', 'curriculum', 'economic_investment',
     // events
     'emergency_cuts', 'unemployment_insurance',
     'sa_ban', 'sh_ban', 'papen_chancellor', 'schleicher_chancellor',
@@ -800,11 +805,18 @@ Q.ideology_timer = 0;
 Q.inter_party_relationships_timer = 0;
 Q.international_relations_timer = 0;
 Q.iron_front_timer = 0;
-Q.media_timer = 0;
+//orgs timers
+Q.org_coops_timer = 0;
+Q.org_culture_timer = 0;
+Q.org_media_timer = 0;
+Q.org_reichsbanner_timer = 0;
+Q.org_socfem_timer = 0;
+Q.org_welfare_timer = 0;
+Q.org_youth_timer = 0;
+//no more orgs timers
 Q.enemies_timer = 0;
 Q.party_organizations_timer = 0;
 Q.rally_timer = 0;
-Q.reichsbanner_timer = 0;
 Q.shuffle_leadership_timer = 0;
 Q.streetfighting_timer = 0;
 Q.peoples_party_timer = 0;
@@ -835,6 +847,7 @@ Q.spd_government_burden_timer = 0;
 Q.agricultural_policy_timer = 0;
 Q.domestic_enemies_timer = 0;
 Q.economic_policy_timer = 0;
+Q.economic_investment_timer = 0;
 Q.fiscal_policy_timer = 0;
 Q.foreign_policy_timer = 0;
 Q.judiciary_timer = 0;
@@ -1078,6 +1091,7 @@ Q.severing_advisor = 0; // Carl Severing
 Q.braun_advisor = 0; // Otto Braun
 Q.juchacz_advisor = 0; // Marie Juchacz
 Q.baade_advisor = 0; // Fritz Baade
+Q.schmidt_advisor = 0; // Robert Schmidt
 
 // Labor advisors
 Q.leipart_advisor = 0; // Theodor Leipart
