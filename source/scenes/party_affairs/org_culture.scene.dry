@@ -37,7 +37,7 @@ Our cultural programs have[? if cultural_organizations >= 2: further ?]expanded 
 
 @sports_right_1
 subtitle: This is favoured by reformist-minded members of the party.
-unavailable-subtitle: We need a non-socialist team to play against.
+unavailable-subtitle: We need a non-<span style="color: #c00000;">socialist</span> team to play against.
 view-if: sports_balance == 0
 choose-if: (z_relation >= 45) or ((ddp_relation >= 45) and not lvp_formed) or (lvp_formed and (lvp_relation >= 45) and (lvp_ideology == "Left"))
 on-arrival: sports_balance = 1; left_dissent += 10; reformist_dissent -= 10; workers_spd += (4+cultural_organizations)*(1-dissent); new_middle_spd += (1+cultural_organizations)*(1-dissent); old_middle_spd += (1+cultural_organizations)*(1-dissent); rural_spd += (cultural_organizations)*(1-dissent); z_relation += 5*(1-dissent) if z_relation >= 45; ddp_relation += 5*(1-dissent) if ddp_relation >= 45; lvp_relation += 5*(1-dissent) if ((lvp_relation >= 45) and (lvp_ideology == "Left")); rb_militancy += 0.01;
