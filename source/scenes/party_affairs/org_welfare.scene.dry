@@ -29,7 +29,7 @@ What can we do with it?
 @unemployment
 subtitle: -1 resources
 choose-if: resources > 0
-unavailable-subtitle: [? if resources < 0: Not enough resources. ?]
+unavailable-subtitle: [? if resources <= 0: Not enough resources. ?]
 on-arrival: resources -= 1; workers_aid += 1; unemployed_spd += 5*(1 - dissent); workers_spd += 3*(1-dissent); workers_spd += 2*(1-dissent) if black_thursday_seen;
 
 We have increased funding to Workers' Welfare. [? if black_thursday_seen > 0 : In an age of economic crisis, this will be helpful for improving our standing among the unemployed. ?]
@@ -37,7 +37,7 @@ We have increased funding to Workers' Welfare. [? if black_thursday_seen > 0 : I
 @war_vets
 subtitle: -1 resources
 choose-if: resources > 0
-unavailable-subtitle: [? if resources < 0: Not enough resources. ?]
+unavailable-subtitle: [? if resources <= 0: Not enough resources. ?]
 on-arrival: resources -= 1; unemployed_spd += (3*(1+medical_research) - vets_aid)*(1 - dissent); workers_spd += (3*(1+medical_research)-vets_aid)*(1 - dissent); vets_aid += 1; nationalism -= (3+medical_research)*(1-dissent);
 
 While *Der Reichsbund der Kriegsbeschädigten* is nominally independent, its leadership has historically been associated with the <span style="color: #c00000;">**SPD**</span>. By funding its operations, we help the veterans — many of them disabled — to live decent lives. [? if medical_research >= 1: Furthermore, our investment in medical research on the government level contributed to the development of better prosthetics — and higher quality of life. ?]
@@ -45,7 +45,7 @@ While *Der Reichsbund der Kriegsbeschädigten* is nominally independent, its lea
 @orphans
 subtitle: -1 resources
 choose-if: resources > 0
-unavailable-subtitle: [? if resources < 0: Not enough resources. ?]
+unavailable-subtitle: [? if resources <= 0: Not enough resources. ?]
 on-arrival: resources -= 1; orphan_aid += 1; unemployed_spd += 2*(1 - dissent); workers_spd += 2*(1 - dissent); new_middle_spd += 2*(1 - dissent); old_middle_spd += 2*(1 - dissent); rural_spd += 2*(1 - dissent); catholics_spd += 2*(1 - dissent); z_relation += 3*(1-dissent);
 
 Our efforts support the practical implementation of the National Youth Welfare Law, helping to provide education and decent life quality to underprivileged children. Our efforts are appreciated by the overburdened Jugendämter and the <span style="color: #c00000;">catholic</span> charities.
