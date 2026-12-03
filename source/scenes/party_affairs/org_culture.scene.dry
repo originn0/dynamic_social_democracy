@@ -11,7 +11,7 @@ on-arrival: month_actions += 1; org_culture_timer += 6; cultural_factor = 9-(2*c
 
 It is not enough for the <span style="color: #c00000;">**SPD**</span> to solely be a political party. The Worker Singer's League, Worker's Sports, and our schools and libraries are crucial to our members' lives. By funding and sustaining these organizations, we raise the quality of leisure time assured by the eight-hour working day; furthermore, funding these organizations makes our members more committed to the party, even when our policies might not be to their liking. [? if cultural_organizations >= 1: We have already invested a certain amount of resources in our cultural organizations. ?]
 
-Our workers' sports association, *Arbeiter-Turn- und Sportbund* (**ATSB**), is open to all <span style="color: #c00000;">socialist</span> workers, [? if sports_balance == 0: although it is committed to a reformist course and has expelled its more <span style="color: #700000;">revolutionary</span>-minded members. ?][? if sports_balance == -1: and has reintegrated the more <span style="color: #700000;">revolution</span>-minded members that it has formerly expelled. ?][? if sports_balance == 1: and has loosened its prohibition on association with bourgeois-minded sports' clubs. ?]
+Our workers' sports association, *Arbeiter-Turn- und Sportbund,* is open to all <span style="color: #c00000;">socialist</span> workers, [? if sports_balance == 0: although it is committed to a reformist course and has expelled its more <span style="color: #700000;">revolutionary</span>-minded members. ?][? if sports_balance == -1: and has reintegrated the more <span style="color: #700000;">revolution</span>-minded members that it has formerly expelled. ?][? if sports_balance == 1: and has loosened its prohibition on association with bourgeois-minded sports' clubs. ?]
 
 [? if sa_strength > 500 : It might, however, feel frivolous to spend time on sports and choirs when the <span style="color: #7A3C00;">fascists</span> are murdering us in the streets. ?]
 
@@ -20,7 +20,7 @@ What shall we do?
 - @invest: Invest more money into our cultural organizations.
 - @sports_right_1: Lift the prohibition on exhibition matches.
 - @sports_left_1: Repair our connections with breakaway <span style="color: #700000;">communist</span>-associated clubs.
-- @sports_iron_front: Tighten the associations between **ATSB** and the <span style="color: #c00000;">**Iron**</span> <span style="color: #1A1A1A;">**Front**</span>.
+- @sports_iron_front: Tighten the associations between ATSB and the <span style="color: #c00000;">**Iron**</span> <span style="color: #1A1A1A;">**Front**</span>.
 - @edu_dem: Hold lectures on democracy, <span style="color: #3E88B3;">authoritarianism</span>, and the value of the <span style="color: #000000;">rep</span><span style="color: #DD0000;">ubl</span><span style="color: #FFCC00;">ican</span> system.
 - @edu_pac: Hold lectures on pacifism, <span style="color: #3E88B3;">nationalism</span>, the history of the Great War, and the stab-in-the-back myth.
 - @edu_soc: Hold lectures on <span style="color: #c00000;">socialism</span>, <span style="color: #9B0000;">Marxist</span> theory, and class struggle.
@@ -53,7 +53,7 @@ view-if: sports_balance == 0
 choose-if: kpd_relation >= 45
 on-arrival: sports_balance = -1; left_dissent -= 10; reformist_dissent += 10; workers_spd += (7+cultural_organizations)*(1-dissent); unemployed_spd += (4+cultural_organizations)*(1-dissent); z_relation -= 5; ddp_relation -= 5; dvp_relation -= 5; lvp_relation -= 5; kpd_relation += 8*(1-dissent); rb_militancy += 0.03; communist_coalition += 1
 
-We publically apologize for expelling the <span style="color: #700000;">communist</span>-aligned members from **ATSB** over their demands to commit to a <span style="color: #700000;">revolutionary</span> course, and reiterate that **ATSB** is open to any and all workers who share our <span style="color: #c00000;">socialist</span> values. While this does not mend all the damage, the <span style="color: #700000;">**KPD**</span> appreciates the gesture and approves of reintegration.
+We publically apologize for expelling the <span style="color: #700000;">communist</span>-aligned members from ATSB over their demands to commit to a <span style="color: #700000;">revolutionary</span> course, and reiterate that ATSB is open to any and all workers who share our <span style="color: #c00000;">socialist</span> values. While this does not mend all the damage, the <span style="color: #700000;">**KPD**</span> appreciates the gesture and approves of reintegration.
 
 @sports_iron_front
 subtitle: -1 resources
