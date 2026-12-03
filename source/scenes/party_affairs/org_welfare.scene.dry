@@ -9,11 +9,11 @@ card-image: img/AWO1924.jpg
 
 = Workers' Welfare.
 
-Die Arbeiterwohlfahrt is our prime welfare organization, meant to support the less privileged: mostly the unemployed, but also the victims of the Great War. It is chaired by Marie Juchacz, who dedicates most of her time to its management.
+*Die Arbeiterwohlfahrt* is our prime welfare organization, meant to support the less privileged: mostly the unemployed, but also the victims of the Great War. It is chaired by Marie Juchacz, who dedicates most of her time to its management.
 
 [? if workers_aid > 0: We have invested in our unemployment fund. ?][? if ((workers_aid > 0) and black_thursday_seen and not (return_to_normalcy)): This will probably help the strain on the unemployment insurance system.?][? if ((workers_aid > 0) and (not black_thursday_seen or return_to_normalcy)): Right now there is no strain on the unemployment insurance system, but, in the case of a crisis, this will lighten it. ?]
 
-[? if vets_aid > 0: We have funded Der Reichsbund der Kriegsbeschädigten. ?]
+[? if vets_aid > 0: We have funded *Der Reichsbund der Kriegsbeschädigten.* ?]
 
 [? if orphans_aid > 0: We have expanded our childcare charities. ?]
 
@@ -40,7 +40,7 @@ choose-if: resources > 0
 unavailable-subtitle: [? if resources < 0: Not enough resources. ?]
 on-arrival: resources -= 1; unemployed_spd += (3*(1+medical_research) - vets_aid)*(1 - dissent); workers_spd += (3*(1+medical_research)-vets_aid)*(1 - dissent); vets_aid += 1; nationalism -= (3+medical_research)*(1-dissent);
 
-Der Reichsbund der Kriegsbeschädigten is nominally independent, but its leadership has historically been associated with the <span style="color: #c00000;">**SPD**</span>. By funding its operations, we help the veterans — many of them disabled — to live decent lives. [? if medical_research >= 1: Furthermore, our investment in medical research on the government level contributed to the development of better prosthetics — and higher quality of life. ?]
+*Der Reichsbund der Kriegsbeschädigten* is nominally independent, but its leadership has historically been associated with the <span style="color: #c00000;">**SPD**</span>. By funding its operations, we help the veterans — many of them disabled — to live decent lives. [? if medical_research >= 1: Furthermore, our investment in medical research on the government level contributed to the development of better prosthetics — and higher quality of life. ?]
 
 @orphans
 subtitle: -1 resources
