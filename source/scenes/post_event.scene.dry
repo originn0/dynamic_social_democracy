@@ -1471,6 +1471,7 @@ if ((Q.month_actions >= 1 && !Q.rubicon) || (Q.month_actions >= 4 && Q.rubicon))
     if (Q.braun_advisor) Q.reformist_advisor_n += 1;
     if (Q.juchacz_advisor) Q.reformist_advisor_n += 1;
     if (Q.pfulf_advisor) Q.reformist_advisor_n += 1;
+    if (Q.schmidt_advisor) Q.reformist_advisor_n += 1;
 
     if (Q.nsdap_votes >= 20) {
         Q.center_dissent_decay *= 0.6;
@@ -4957,6 +4958,7 @@ if (Q.dnef_formed) {
 }
 
 Q.industrial_total_backing = Q.industrial_ddp_backing + Q.industrial_dvp_backing + Q.industrial_lvp_backing + Q.industrial_dnvp_backing + Q.industrial_kvp_backing + Q.industrial_dnf_backing + Q.industrial_z_backing + Q.industrial_dnef_backing;
+Q.industrial_total_backing = (Q.industrial_total_backing * Q.industrial_total_backing) / (Q.industrial_total_backing + Q.industry_funding); //more money to industrialists -> more industrial influence
 
 if (Q.industrial_total_backing < 6 && Q.nsdap_votes >= 17) {
     Q.nsdap_industrial_backing = 1;
