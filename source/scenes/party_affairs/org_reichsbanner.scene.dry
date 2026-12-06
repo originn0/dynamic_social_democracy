@@ -61,6 +61,7 @@ on-arrival: rb_militancy += 0.05; sa_strength += 40; rb_strength -= 50; strife +
 We continue attacking and harassing <span style="color: #7A3C00;">**SA**</span> forces. This toughens us up, but more people quit, and more people sign up for the <span style="color: #7A3C00;">**SA**</span>.
 
 @battle_rfb
+subtitle: The <span style="color: #700000;">communists</span> are used to backstabs — what's one more?
 view-if: rb_militancy > 0.1 and kpd_truce == 0 and streetfighting_active and rfb_backstab == 0
 on-arrival: rb_militancy -= 0.05; rfb_strength += 80; rb_strength -= 200; kpd_relation -= 20; strife += 1; rfb_backstab = 1; ddp_relation += 3*(1-dissent); z_relation += 5*(1-dissent); dvp_relation += 5*(1-dissent); lvp_relation += 4*(1-dissent);
 
@@ -141,223 +142,19 @@ on-arrival: strife += 1
 Perhaps expectedly, the <span style="color: #700000;">Communists</span> laughed in <span style="color: #c00000;">our</span> face.
 
 @protect_strikes
-on-arrival: strife += 1; worker_spd += 2*(1-dissent); worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 100; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 200; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 300; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 400; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 500; interior_police_loyalty *= 0.9; prussian_police_loyalty *= 0.9; kpd_relation += 2*(1-dissent); dvp_relation -= 5; lvp_relation -= 5 if lvp_right > lvp_left; hindenburg_angry += 5; strife += 1 if streetfighting_active; left_dissent -= 5; reformist_dissent -= 5; center_dissent -= 10; neorevisionist_dissent -= 10; labor_dissent -= 10;
+subtitle: The workers will be thankful, and the party will approve, but law enforcement might feel snubbed.
+on-arrival: strife += 1; worker_spd += 2*(1-dissent); worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 100; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 200; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 300; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 400; worker_spd += 2*(1-dissent) if rb_strength*rb_militancy > 500; interior_police_loyalty *= 0.95; prussian_police_loyalty *= 0.95; kpd_relation += 2*(1-dissent); dvp_relation -= 5; lvp_relation -= 5 if lvp_right > lvp_left; hindenburg_angry += 5; strife += 1 if streetfighting_active; left_dissent -= 5; reformist_dissent -= 5; center_dissent -= 10; neorevisionist_dissent -= 10; labor_dissent -= 10;
 
 We deploy Reichsbanner members to protect striking workers from police and strikebreakers, aiming to keep hostilities to a minimum. The workers are grateful for our assistance, but the representatives of bourgeois, of course, disapprove of this course of action.
 
 @hostile_rally
 view-if: streetfighting_active and strife >= 4
-on-arrival: strife += 1; {! 
-Q.strife_size = 0;
-Q.strife_size += Q.sa_militancy*0.8;
-Q.strife_size += Q.sh_militancy/2;
-Q.strife_size += Q.kpd_militancy/2;
-Q.strife_size += Q.reichsbanner_militancy/4;
-Q.strife_size += Q.strife / 50;
-if (Q.year == 1930) Q.strife_size = Q.strife_size / 2;
-Q.strife_size *= 6;
+subtitle: This will cause a rapid, if fleeting, effect on party popularity caused by street control.
+on-arrival: strife += 1; strife_ignite = 1;
 
-//basically applies half a year of strife-induced political shift
+//strife_ignite is applied once in post-event step 
 
-Q.max_workers_para = 10;
-Q.max_unemployed_para = 10; 
-Q.max_new_middle_para = 5;
-Q.max_old_middle_para = 3;
-
-if (Q.year >= 1930 && !Q.nsdap_check) {
-    Q.workers_nsdap_para = 0;
-    Q.unemployed_nsdap_para = 0;
-    Q.new_middle_nsdap_para = 0;
-    Q.old_middle_nsdap_para = 0;
-    Q.nsdap_check = 1;
-}
-
-Q.workers_nsdap_para_pre = Q.workers_nsdap;
-Q.unemployed_nsdap_para_pre = Q.unemployed_nsdap;
-Q.new_middle_nsdap_para_pre = Q.new_middle_nsdap;
-Q.old_middle_nsdap_para_pre = Q.old_middle_nsdap;
-
-if (Q.far_right_paramilitary && Q.year >= 1930 && !Q.streetfighting_joever) {
-    if (Q.far_right_paramilitary_highest) {
-        Q.workers_nsdap += 4*Q.strife_size/12;
-        Q.workers_spd -= 4*Q.strife_size/12;
-        Q.unemployed_nsdap += 6*Q.strife_size/12;
-        Q.unemployed_spd -= 6*Q.strife_size/12;
-        Q.unemployed_kpd -= 6*Q.strife_size/12;
-        Q.new_middle_nsdap += 4*Q.strife_size/12;
-        Q.new_middle_spd -= 3*Q.strife_size/12;
-        Q.new_middle_ddp -= 1*Q.strife_size/12;
-        Q.new_middle_lvp -= 1*Q.strife_size/12;
-        Q.old_middle_nsdap += 2*Q.strife_size/12;
-        Q.old_middle_spd -= 2*Q.strife_size/12;
-        Q.catholics_nsdap += 2*Q.strife_size/12;
-        Q.catholics_spd -= 2*Q.strife_size/12;
-        Q.pro_republic -= 0.5;
-
-        if (Q.srpd_formed) {
-            Q.workers_srpd -= 1*Q.strife_size/12;
-            Q.new_middle_srpd -= 1*Q.strife_size/12;
-        }
-    } else if (Q.far_right_paramilitary_high) {
-        Q.workers_nsdap += 3*Q.strife_size/12;
-        Q.workers_spd -= 3*Q.strife_size/12;
-        Q.unemployed_nsdap += 6*Q.strife_size/12;
-        Q.unemployed_spd -= 4*Q.strife_size/12;
-        Q.unemployed_kpd -= 4*Q.strife_size/12;
-        Q.new_middle_nsdap += 3*Q.strife_size/12;
-        Q.new_middle_spd -= 2*Q.strife_size/12;
-        Q.new_middle_ddp -= 0.5*Q.strife_size/12;
-        Q.new_middle_lvp -= 0.5*Q.strife_size/12;
-        Q.old_middle_nsdap += 1*Q.strife_size/12;
-        Q.old_middle_spd -= 1*Q.strife_size/12;
-        Q.catholics_nsdap += 1*Q.strife_size/12;
-        Q.catholics_spd -= 1*Q.strife_size/12;
-        Q.pro_republic -= 0.3;
-
-        if (Q.srpd_formed) {
-            Q.workers_srpd -= 0.5*Q.strife_size/12;
-            Q.new_middle_srpd -= 0.5*Q.strife_size/12;
-        }
-    } else if (Q.far_right_paramilitary_med) {
-        Q.workers_nsdap += 2*Q.strife_size/12;
-        Q.workers_spd -= 2*Q.strife_size/12;
-        Q.unemployed_nsdap += 4*Q.strife_size/12;
-        Q.unemployed_spd -= 3*Q.strife_size/12;
-        Q.unemployed_kpd -= 3*Q.strife_size/12;
-        Q.new_middle_nsdap += 2*Q.strife_size/12;
-        Q.new_middle_spd -= 2*Q.strife_size/12;
-        Q.pro_republic -= 0.2;
-    } else if (Q.far_right_paramilitary_low) {
-        Q.workers_nsdap += 1*Q.strife_size/12;
-        Q.workers_spd -= 1*Q.strife_size/12;
-        Q.unemployed_nsdap += 3*Q.strife_size/12;
-        Q.unemployed_spd -= 2*Q.strife_size/12;
-        Q.unemployed_kpd -= 2*Q.strife_size/12;
-        Q.new_middle_nsdap += 1*Q.strife_size/12;
-        Q.new_middle_spd -= 1*Q.strife_size/12;
-        Q.pro_republic -= 0.1;
-    }
-    if (Q.sa_paramilitary) {
-        Q.workers_nsdap += 1*Q.strife_size/12;
-        Q.unemployed_nsdap += 2*Q.strife_size/12;
-        Q.unemployed_spd -= 1*Q.strife_size/12;
-        Q.unemployed_kpd -= 1*Q.strife_size/12;
-        Q.new_middle_nsdap += 1*Q.strife_size/12;
-        Q.new_middle_spd -= 1*Q.strife_size/12;
-        Q.old_middle_nsdap += 1*Q.strife_size/12;
-        Q.old_middle_spd -= 1*Q.strife_size/12;
-        Q.catholics_nsdap += 1*Q.strife_size/12;
-        Q.catholics_spd -= 1*Q.strife_size/12;
-        Q.pro_republic -= 0.25;
-    }
-    if (Q.rfb_force >= Q.far_right_force) {
-        Q.workers_kpd += 4*Q.strife_size/12;
-        Q.workers_nsdap -= 4*Q.strife_size/12;
-        Q.unemployed_kpd += 6*Q.strife_size/12;
-        Q.unemployed_nsdap -= 6*Q.strife_size/12;
-        Q.new_middle_kpd += 1*Q.strife_size/12;
-        Q.new_middle_nsdap -= 1*Q.strife_size/12;
-        Q.catholics_kpd += 1*Q.strife_size/12;
-        Q.catholics_nsdap -= 1*Q.strife_size/12;
-        Q.pro_republic -= 0.5;
-    }
-    if (Q.workers_nsdap >= Q.workers_nsdap_para_pre) {
-        Q.workers_nsdap_para += Q.workers_nsdap - Q.workers_nsdap_para_pre;
-        if (Q.workers_nsdap_para >= Q.max_workers_para) {
-            Q.workers_nsdap = Q.workers_nsdap_para_pre;
-            Q.pro_republic += 0.25;
-        }
-    }
-    if (Q.unemployed_nsdap >= Q.unemployed_nsdap_para_pre) {
-        Q.unemployed_nsdap_para += Q.unemployed_nsdap - Q.unemployed_nsdap_para_pre;
-        if (Q.unemployed_nsdap_para >= Q.max_unemployed_para) {
-            Q.unemployed_nsdap = Q.unemployed_nsdap_para_pre;
-            Q.pro_republic += 0.25;
-        }
-    }
-    if (Q.new_middle_nsdap >= Q.new_middle_nsdap_para_pre) {
-        Q.new_middle_nsdap_para += Q.new_middle_nsdap - Q.new_middle_nsdap_para_pre;
-        if (Q.new_middle_nsdap_para >= Q.max_new_middle_para) {
-            Q.new_middle_nsdap = Q.new_middle_nsdap_para_pre;
-        }
-    }
-    if (Q.old_middle_nsdap >= Q.old_middle_nsdap_para_pre) {
-        Q.old_middle_nsdap_para += Q.old_middle_nsdap - Q.old_middle_nsdap_para_pre;
-        if (Q.old_middle_nsdap_para >= Q.max_old_middle_para) {
-            Q.old_middle_nsdap = Q.old_middle_nsdap_para_pre;
-        }
-    }
-} else if (Q.democracy_paramilitary && Q.year >= 1930 && !Q.streetfighting_joever) {
-    if (Q.democracy_paramilitary_highest) {
-        Q.workers_spd += 4*Q.strife_size/12;
-        Q.workers_nsdap -= 4*Q.strife_size/12;
-        Q.unemployed_spd += 7*Q.strife_size/12;
-        Q.unemployed_nsdap -= 5*Q.strife_size/12;
-        Q.unemployed_kpd -= 2*Q.strife_size/12;
-        Q.new_middle_nsdap -= 4*Q.strife_size/12;
-        Q.new_middle_spd += 3*Q.strife_size/12;
-        Q.new_middle_ddp += 1*Q.strife_size/12;
-        Q.old_middle_nsdap -= 2*Q.strife_size/12;
-        Q.old_middle_spd += 2*Q.strife_size/12;
-        if (Q.catholics_nsdap >= 2) Q.catholics_nsdap -= 2*Q.strife_size/12;
-        if (Q.catholics_nsdap >= 2) Q.catholics_spd += 2*Q.strife_size/12;
-        if (Q.pro_republic < 50) Q.pro_republic += Q.strife / 2;
-
-        if (Q.srpd_formed) {
-            Q.workers_srpd += 1*Q.strife_size/12;
-            Q.new_middle_srpd += 1*Q.strife_size/12;
-        }
-    } else if (Q.democracy_paramilitary_high) {
-        Q.workers_spd += 3*Q.strife_size/12;
-        Q.workers_nsdap -= 3*Q.strife_size/12;
-        Q.unemployed_spd += 5*Q.strife_size/12;
-        Q.unemployed_nsdap -= 4*Q.strife_size/12;
-        Q.unemployed_kpd -= 1*Q.strife_size/12;
-        Q.new_middle_nsdap -= 3*Q.strife_size/12;
-        Q.new_middle_spd += 2*Q.strife_size/12;
-        Q.new_middle_ddp += 1*Q.strife_size/12;
-        Q.old_middle_nsdap -= 1*Q.strife_size/12;
-        Q.old_middle_spd += 1*Q.strife_size/12;
-        if (Q.catholics_nsdap >= 1) Q.catholics_nsdap -= 1*Q.strife_size/12;
-        if (Q.catholics_nsdap >= 1) Q.catholics_spd += 1*Q.strife_size/12;
-        if (Q.pro_republic < 50) Q.pro_republic += Q.strife / 4;
-
-        if (Q.srpd_formed) {
-            Q.workers_srpd += 1*Q.strife_size/12;
-            Q.new_middle_srpd += 1*Q.strife_size/12;
-        }
-    } else if (Q.democracy_paramilitary_med) {
-        Q.workers_spd += 2*Q.strife_size/12;
-        Q.workers_nsdap -= 2*Q.strife_size/12;
-        Q.unemployed_spd += 4*Q.strife_size/12;
-        Q.unemployed_nsdap -= 4*Q.strife_size/12;
-        Q.new_middle_nsdap -= 1*Q.strife_size/12;
-        Q.new_middle_spd += 1*Q.strife_size/12;
-        if (Q.pro_republic < 50) Q.pro_republic += Q.strife / 8;
-    } else if (Q.democracy_paramilitary_low) {
-        Q.unemployed_nsdap -= 2*Q.strife_size/12;
-        Q.unemployed_spd += 2*Q.strife_size/12;
-        if (Q.pro_republic < 50) Q.pro_republic += Q.strife / 12;
-    }
-    if (Q.rfb_force >= Q.democracy_force) {
-        Q.workers_kpd += 4*Q.strife_size/12;
-        Q.workers_spd -= 4*Q.strife_size/12;
-        Q.unemployed_kpd += 6*Q.strife_size/12;
-        Q.unemployed_spd -= 6*Q.strife_size/12;
-        Q.new_middle_kpd += 1*Q.strife_size/12;
-        Q.new_middle_spd -= 1*Q.strife_size/12;
-        Q.catholics_kpd += 1*Q.strife_size/12;
-        Q.catholics_spd -= 1*Q.strife_size/12;
-        Q.pro_republic -= 0.5;
-        if (Q.srpd_formed) {
-            Q.workers_srpd -= 2*Q.strife_size/12;
-        }
-    }
-    if (Q.democracy_force >= Q.pro_republic) Q.pro_republic += 1;
-}
-!}
-
-We hold a militarized rally, demonstrating our willingness to commit to violence if necessary. Other paramilitaries respond in kind.
+We hold a militarized rally, demonstrating our willingness to commit to violence if necessary. Other paramilitaries respond in kind. We expect this affect how 
 
 @wage_war
 view-if: rubicon or nsdap_normalized >= 0.4
