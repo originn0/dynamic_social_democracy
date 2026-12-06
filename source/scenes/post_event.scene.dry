@@ -155,6 +155,20 @@ for (var c of Q.classes) {
     }
 }
 
+// resets coalition dissent to 0 from negatives
+if (Q.z_coalition_dissent < 0) {
+    Q.z_coalition_dissent = 0;
+}
+if (Q.ddp_coalition_dissent < 0) {
+    Q.ddp_coalition_dissent = 0;
+}
+if (Q.lvp_coalition_dissent < 0) {
+    Q.lvp_coalition_dissent = 0;
+}
+if (Q.dvp_coalition_dissent < 0) {
+    Q.dvp_coalition_dissent = 0;
+}
+
 if (Q.pro_republic < 0) {
     Q.pro_republic = 0;
 }
