@@ -47,6 +47,7 @@ Q.spd_r_saxony = 0;
 Q.aspd_r_saxony = 0;
 Q.sapd_r_saxony = 0;
 Q.srpd_r_saxony = 0;
+Q.kpo_r_saxony = 0;
 Q.kpd_r_saxony = 0;
 Q.ddp_r_saxony = 0;
 Q.lvp_r_saxony = 0;
@@ -343,9 +344,69 @@ Q.csvd_r_saxony = Q.other_r_saxony*csvd_share;
 Q.vnr_saxony_elections_vote = Q.other_saxony_elections_vote*vnr_share;
 Q.vnr_r_saxony = Q.other_r_saxony*vnr_share;
 
-Q.kpo_saxony_elections_vote = Q.kpd_saxony_elections_vote*0.04;
-Q.kpd_saxony_elections_vote -= Q.kpo_saxony_elections_vote;
+if (Q.kpd_leader == "Thälmann") {
+    Q.kpo_saxony_elections_vote = Q.kpd_saxony_elections_vote*0.04;
+    Q.kpd_saxony_elections_vote -= Q.kpo_saxony_elections_vote;
+    if (Q.wittorf_exposed) {
+        let kpo_wittorf = Q.kpd_saxony_elections_vote*0.01;
+        Q.kpo_saxony_elections_vote += kpo_wittorf;
+        Q.kpd_saxony_elections_vote -= kpo_wittorf;
+    }
+}
 
+if (Q.sapd_formed) {
+    if (Q.kpd_leader == "Thälmann") {
+        let kpo_socialism = (Q.socialism - 10) * 2;
+
+        if (kpo_socialism > 100) {
+            kpo_socialism = 100;
+        } 
+
+        let kpo_share = ((kpo_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
+        let sapd_share = ((Q.pro_republic - kpo_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
+
+        if (kpo_share >= 0.0) {
+            Q.kpo_saxony_elections_vote += kpo_share * Q.sapd_saxony_elections_vote;
+            Q.sapd_saxony_elections_vote += sapd_share * Q.sapd_saxony_elections_vote;
+        } else {
+            Q.kpo_saxony_elections_vote += kpo_share * Q.kpo_saxony_elections_vote;
+            Q.sapd_saxony_elections_vote += sapd_share * Q.kpo_saxony_elections_vote;
+        }
+
+        if (Q.kpo_saxony_elections_vote >= 1.4) {
+            Q.kpo_r_saxony = Q.kpd_r_saxony*0.04;
+            Q.kpd_r_saxony -= Q.kpo_r_saxony;
+            let kpo_seats = Q.sapd_r_saxony*kpo_share;
+            Q.kpo_r_saxony += kpo_seats;
+            Q.sapd_r_saxony -= kpo_seats;
+        }
+    } else {
+        let kpd_socialism = (Q.socialism - 10) * 2;
+
+        if (kpd_socialism > 100) {
+            kpd_socialism = 100;
+        } 
+
+        let kpd_share = ((kpd_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
+        let sapd_share = ((Q.pro_republic - kpd_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
+
+        if (kpd_share >= 0.0) {
+            Q.kpd_saxony_elections_vote += kpd_share * Q.sapd_saxony_elections_vote;
+            Q.sapd_saxony_elections_vote += sapd_share * Q.sapd_saxony_elections_vote;
+        } else {
+            Q.sapd_saxony_elections_vote += sapd_share * Q.kpd_saxony_elections_vote;
+            Q.kpd_saxony_elections_vote += kpd_share * Q.kpd_saxony_elections_vote;
+        }
+    }
+} else {
+     if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
+        let kpo_share = ((Q.pro_republic / 100) + (Q.kpd_relation / 100)) / 100;
+        Q.kpo_saxony_elections_vote += kpd_share * Q.kpd_saxony_elections_vote;
+        Q.kpd_saxony_elections_vote -= kpd_share * Q.kpd_saxony_elections_vote;
+     }
+}
+
+if (Q.sapd_r_saxony < 1.3) Q.sapd_r_saxony = 0;
 if (Q.aspd_r_saxony < 1.3) Q.aspd_r_saxony = 0;
 if (Q.vnr_r_saxony < 1.3) Q.vnr_r_saxony = 0;
 if (Q.vrp_r_saxony < 1.3) Q.vrp_r_saxony = 0;
@@ -357,9 +418,10 @@ if (!Q.vnr_r_saxony && !Q.vrp_r_saxony && !Q.csvd_r_saxony && !Q.wp_r_saxony && 
 Q.total_r_saxony = 0;
 
 if (Q.spd_r_saxony) Q.total_r_saxony += Q.spd_r_saxony;
-if (Q.aspd_r_saxony) Q.total_r_saxony += Q.aspd_r_saxony;
 if (Q.sapd_r_saxony) Q.total_r_saxony += Q.sapd_r_saxony;
+if (Q.srpd_r_saxony) Q.total_r_saxony += Q.srpd_r_saxony;
 if (Q.kpd_r_saxony) Q.total_r_saxony += Q.kpd_r_saxony;
+if (Q.kpo_r_saxony) Q.total_r_saxony += Q.kpo_r_saxony;
 if (Q.ddp_r_saxony) Q.total_r_saxony += Q.ddp_r_saxony;
 if (Q.lvp_r_saxony) Q.total_r_saxony += Q.lvp_r_saxony;
 if (Q.z_r_saxony) Q.total_r_saxony += Q.z_r_saxony;
@@ -372,10 +434,10 @@ if (Q.dnf_r_saxony) Q.total_r_saxony += Q.dnf_r_saxony;
 
 if (Q.total_r_saxony > 0) {
     Q.spd_r_saxony = (Q.spd_r_saxony / Q.total_r_saxony) * 100;
-    Q.aspd_r_saxony = (Q.aspd_r_saxony / Q.total_r_saxony) * 100;
     Q.sapd_r_saxony = (Q.sapd_r_saxony / Q.total_r_saxony) * 100;
     Q.srpd_r_saxony = (Q.srpd_r_saxony / Q.total_r_saxony) * 100;
     Q.kpd_r_saxony = (Q.kpd_r_saxony / Q.total_r_saxony) * 100;
+    Q.kpo_r_saxony = (Q.kpo_r_saxony / Q.total_r_saxony) * 100;
     Q.ddp_r_saxony = (Q.ddp_r_saxony / Q.total_r_saxony) * 100;
     Q.lvp_r_saxony = (Q.lvp_r_saxony / Q.total_r_saxony) * 100;
     Q.z_r_saxony = (Q.z_r_saxony / Q.total_r_saxony) * 100;
@@ -386,6 +448,21 @@ if (Q.total_r_saxony > 0) {
     Q.kvp_r_saxony = (Q.kvp_r_saxony / Q.total_r_saxony) * 100;
     Q.dnf_r_saxony = (Q.dnf_r_saxony / Q.total_r_saxony) * 100;
 }
+
+Q.spd_saxony_elections_vote = (Q.spd_saxony_elections_vote != undefined ? parseFloat(Q.spd_saxony_elections_vote.toFixed(1)) : 0);
+Q.sapd_saxony_elections_vote = (Q.sapd_saxony_elections_vote != undefined ? parseFloat(Q.sapd_saxony_elections_vote.toFixed(1)) : 0);
+Q.srpd_saxony_elections_vote = (Q.srpd_saxony_elections_vote != undefined ? parseFloat(Q.srpd_saxony_elections_vote.toFixed(1)) : 0);
+Q.kpd_saxony_elections_vote = (Q.kpd_saxony_elections_vote != undefined ? parseFloat(Q.kpd_saxony_elections_vote.toFixed(1)) : 0);
+Q.kpo_saxony_elections_vote = (Q.kpo_saxony_elections_vote != undefined ? parseFloat(Q.kpo_saxony_elections_vote.toFixed(1)) : 0);
+Q.ddp_saxony_elections_vote = (Q.ddp_saxony_elections_vote != undefined ? parseFloat(Q.ddp_saxony_elections_vote.toFixed(1)) : 0);
+Q.lvp_saxony_elections_vote = (Q.lvp_saxony_elections_vote != undefined ? parseFloat(Q.lvp_saxony_elections_vote.toFixed(1)) : 0);
+Q.z_saxony_elections_vote = (Q.z_saxony_elections_vote != undefined ? parseFloat(Q.z_saxony_elections_vote.toFixed(1)) : 0);
+Q.dvp_saxony_elections_vote = (Q.dvp_saxony_elections_vote != undefined ? parseFloat(Q.dvp_saxony_elections_vote.toFixed(1)) : 0);
+Q.dnvp_saxony_elections_vote = (Q.dnvp_saxony_elections_vote != undefined ? parseFloat(Q.dnvp_saxony_elections_vote.toFixed(1)) : 0);
+Q.nsdap_saxony_elections_vote = (Q.nsdap_saxony_elections_vote != undefined ? parseFloat(Q.nsdap_saxony_elections_vote.toFixed(1)) : 0);
+Q.other_saxony_elections_vote = (Q.other_saxony_elections_vote != undefined ? parseFloat(Q.other_saxony_elections_vote.toFixed(1)) : 0);
+Q.kvp_saxony_elections_vote = (Q.kvp_saxony_elections_vote != undefined ? parseFloat(Q.kvp_saxony_elections_vote.toFixed(1)) : 0);
+Q.dnf_saxony_elections_vote = (Q.dnf_saxony_elections_vote != undefined ? parseFloat(Q.dnf_saxony_elections_vote.toFixed(1)) : 0);
 
 function allocateSeats(percentages, totalSeats = 96) {
     const exactSeats = {};
@@ -420,6 +497,7 @@ const inputPercentages = {
     aspd_r_saxony: Q.aspd_r_saxony,
     sapd_r_saxony: Q.sapd_r_saxony,
     srpd_r_saxony: Q.srpd_r_saxony,
+    kpo_r_saxony: Q.kpo_r_saxony,
     kpd_r_saxony: Q.kpd_r_saxony,
     ddp_r_saxony: Q.ddp_r_saxony,
     lvp_r_saxony: Q.lvp_r_saxony,
@@ -447,6 +525,7 @@ Q.other_r_saxony = Q.farm_r_saxony + Q.wp_r_saxony + Q.vrp_r_saxony + Q.vnr_r_sa
 Q.spd_r_saxony = (Q.spd_r_saxony != undefined ? parseFloat(Q.spd_r_saxony.toFixed(1)) : 0);
 Q.sapd_r_saxony = (Q.sapd_r_saxony != undefined ? parseFloat(Q.sapd_r_saxony.toFixed(1)) : 0);
 Q.srpd_r_saxony = (Q.srpd_r_saxony != undefined ? parseFloat(Q.srpd_r_saxony.toFixed(1)) : 0);
+Q.kpo_r_saxony = (Q.kpo_r_saxony != undefined ? parseFloat(Q.kpo_r_saxony.toFixed(1)) : 0);
 Q.kpd_r_saxony = (Q.kpd_r_saxony != undefined ? parseFloat(Q.kpd_r_saxony.toFixed(1)) : 0);
 Q.ddp_r_saxony = (Q.ddp_r_saxony != undefined ? parseFloat(Q.ddp_r_saxony.toFixed(1)) : 0);
 Q.lvp_r_saxony = (Q.lvp_r_saxony != undefined ? parseFloat(Q.lvp_r_saxony.toFixed(1)) : 0);
@@ -476,13 +555,18 @@ Q.spd_r_saxony = (Q.spd_r_saxony != undefined ? parseFloat(Q.spd_r_saxony.toFixe
 Q.csvd_r_saxony = (Q.csvd_r_saxony != undefined ? parseFloat(Q.csvd_r_saxony.toFixed(1)) : 0);
 Q.vnr_r_saxony = (Q.vnr_r_saxony != undefined ? parseFloat(Q.vnr_r_saxony.toFixed(1)) : 0);
 
-Q.left_coalition_saxony = parseFloat((Q.spd_r_saxony + Q.kpd_r_saxony + Q.sapd_r_saxony).toFixed(1));
+Q.left_coalition_saxony = parseFloat((Q.spd_r_saxony + Q.kpd_r_saxony + Q.kpo_r_saxony + Q.sapd_r_saxony).toFixed(1));
 Q.true_bourgeois_coalition_saxony = parseFloat((Q.z_r_saxony + Q.ddp_r_saxony + Q.dvp_r_saxony + Q.lvp_r_saxony + Q.kvp_r_saxony + Q.other_r_saxony - Q.farm_r_saxony).toFixed(1));
 if (Q.dnvp_ideology == "Moderate") Q.true_bourgeois_coalition_saxony = parseFloat((Q.z_r_saxony + Q.ddp_r_saxony + Q.dvp_r_saxony + Q.lvp_r_saxony + Q.other_r_saxony + Q.dnvp_r_saxony).toFixed(1));
 Q.mega_bourgeois_coalition_saxony = parseFloat((Q.spd_r_saxony + Q.srpd_r_saxony + Q.aspd_r_saxony + Q.z_r_saxony + Q.ddp_r_saxony + Q.dvp_r_saxony + Q.lvp_r_saxony + Q.kvp_r_saxony + Q.other_r_saxony - Q.farm_r_saxony).toFixed(1));
 if (Q.dnvp_ideology == "Moderate") Q.mega_bourgeois_coalition_saxony = parseFloat((Q.spd_r_saxony + Q.srpd_r_saxony + Q.aspd_r_saxony + Q.z_r_saxony + Q.ddp_r_saxony + Q.dvp_r_saxony + Q.lvp_r_saxony + Q.other_r_saxony + Q.dnvp_r_saxony).toFixed(1));
 Q.far_right_coalition_saxony = parseFloat((Q.z_r_saxony + Q.dvp_r_saxony + Q.lvp_r_saxony + Q.other_r_saxony + Q.dnvp_r_saxony + Q.kvp_r_saxony + Q.dnf_r_saxony + Q.nsdap_r_saxony - Q.vnr_r_saxony - Q.csvd_r_saxony).toFixed(1));
 Q.spd_coalition_saxony = parseFloat((Q.aspd_r_saxony + Q.spd_r_saxony + Q.srpd_r_saxony + Q.ddp_r_saxony + Q.lvp_r_saxony + Q.z_r_saxony + Q.dvp_r_saxony).toFixed(1));
+Q.aspd_coalition_saxony = parseFloat((Q.aspd_r_saxony + Q.ddp_r_saxony + Q.lvp_r_saxony + Q.z_r_saxony + Q.dvp_r_saxony + Q.other_r_saxony + Q.kvp_r_saxony).toFixed(1));
+if (Q.dnvp_ideology == "Moderate") Q.mega_bourgeois_coalition_saxony = parseFloat((Q.spd_r_saxony + Q.aspd_r_saxony + Q.z_r_saxony + Q.ddp_r_saxony + Q.dvp_r_saxony + Q.lvp_r_saxony + Q.other_r_saxony + Q.kvp_r_saxony + Q.dnvp_r_saxony).toFixed(1));
+Q.srpd_coalition_saxony = parseFloat((Q.srpd_r_saxony + Q.ddp_r_saxony + Q.lvp_r_saxony + Q.z_r_saxony + Q.dvp_r_saxony + Q.other_r_saxony).toFixed(1));
+if (!Q.aspd_dead) Q.srpd_coalition_saxony = parseFloat((Q.srpd_r_saxony + Q.ddp_r_saxony + Q.lvp_r_saxony + Q.z_r_saxony + Q.dvp_r_saxony + Q.other_r_saxony + Q.kvp_r_saxony).toFixed(1));
+if (!Q.aspd_dead && Q.dnvp_ideology == "Moderate") Q.srpd_coalition_saxony = parseFloat((Q.srpd_r_saxony + Q.ddp_r_saxony + Q.lvp_r_saxony + Q.z_r_saxony + Q.dvp_r_saxony + Q.other_r_saxony + Q.kvp_r_saxony + Q.dnvp_r_saxony).toFixed(1));
 !}
 on-display: {!
 data = [{
@@ -492,6 +576,22 @@ data = [{
     "seats": Math.round(Q.kpd_r_saxony * 0.96),
 }];
 
+data = data.concat([{
+    "id": "spd",
+    "legend": "SPD",
+    "name": "SPD",
+    "seats": Math.round(Q.spd_r_saxony * 0.96),
+}]);
+
+if (Q.kpo_r_saxony) {
+    data.push({
+        "id": "kpo",
+        "legend": "KPO",
+        "name": "KPO",
+        "seats": Math.round(Q.kpo_r_saxony * 0.96),
+    });
+}
+
 if (Q.sapd_formed && Q.sapd_r_saxony) {
     data.push({
         "id": "sapd",
@@ -500,13 +600,6 @@ if (Q.sapd_formed && Q.sapd_r_saxony) {
         "seats": Math.round(Q.sapd_r_saxony * 0.96),
     });
 }
-
-data = data.concat([{
-    "id": "spd",
-    "legend": "SPD",
-    "name": "SPD",
-    "seats": Math.round(Q.spd_r_saxony * 0.96),
-}]);
 
 if (Q.srpd_formed && Q.srd_r_saxony && Q.aspd_dead) {
     data.push({
@@ -677,7 +770,7 @@ go-to: saxony_coalition_menu
 {!<tr><td>Party</td><td>Vote share</td><td>Landtag Seats</td></tr>!}
 {!<tr><td><div class="box" style='background-color:#E3000F; outline: 2px; outline-style: solid;'> </div> !} **SPD:** {!</td><td>!} **[+ spd_saxony_elections_vote +]%** {!</td><td>!} [+ spd_r_saxony +]% {!</td></tr>!}
 
-[? if sapd_formed : {!<tr><td><div class="box" style='background-color:#9B0000'> </div> !}SAPD: {!</td><td>!} [+ sapd_saxony_elections_vote +]% {!</td><td>!} [+ sapd_r_saxony +]% {!</td></tr>!} ?]
+[? if sapd_formed : {!<tr><td><div class="box" style='background-color:#9B2233'> </div> !}SAPD: {!</td><td>!} [+ sapd_saxony_elections_vote +]% {!</td><td>!} [+ sapd_r_saxony +]% {!</td></tr>!} ?]
 
 [? if srpd_formed and aspd_dead : {!<tr><td><div class="box" style='background-color:#F4A460'> </div> !}SRPD: {!</td><td>!} [+ srpd_saxony_elections_vote +]% {!</td><td>!} [+ srpd_r_saxony +]% {!</td></tr>!} ?]
 
@@ -685,7 +778,7 @@ go-to: saxony_coalition_menu
 
 {!<tr><td><div class="box" style='background-color:#700000'> </div> !}KPD: {!</td><td>!} [+ kpd_saxony_elections_vote +]% {!</td><td>!} [+ kpd_r_saxony +]%  {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:#C43988'> </div> !}KPO: {!</td><td>!} [+ kpo_saxony_elections_vote +]% {!</td><td>!} 0%  {!</td></tr>!}
+[? if kpd_leader == "Thälmann": {!<tr><td><div class="box" style='background-color:#C43988'> </div> !}KPO: {!</td><td>!} [+ kpo_saxony_elections_vote +]% {!</td><td>!} [+ kpo_r_saxony +]%  {!</td></tr>!} ?]
 
 [? if not lvp_formed: {!<tr><td><div class="box" style='background-color:#D3C24D'> </div> !} [+ ddp_name +]: {!</td><td>!} [+ ddp_saxony_elections_vote +]% {!</td><td>!} [+ ddp_r_saxony +]%  {!</td></tr>!} ?]
 
@@ -720,7 +813,11 @@ go-to: saxony_coalition_menu
 [? if nsdap_r_saxony > (nsdap_r_saxony_old + 5) and not saxony_nsdap: The <span style="color: #7A3C00;">**Nazis**</span> have made significant gains relative to last election.  This may make a stable governing arrangement more difficult this time around. ?]
 [? if saxony_nsdap: Following Gregor Stasser's anti-capitalist antics of the previous coalition, the bourgeois parties are quite reluctant to include the <span style="color: #7A3C00;">**Nazis**</span> in government again. ?]
 <hr id="read-marker">
-United Left Coalition (<span style="color: #c00000;">**SPD**</span> + <span style="color: #C43988;">**KPO**</span> + <span style="color: #700000;">**KPD**</span>[? if sapd_formed:&nbsp;+ <span style="color: #9B0000;">**SAPD**</span>?]): [+ left_coalition_saxony +]% 
+United Left Coalition (<span style="color: #c00000;">**SPD**</span>[? if kpd_leader == "Thälmann":+ <span style="color: #C43988;">**KPO**</span>?] + <span style="color: #700000;">**KPD**</span>[? if sapd_formed:&nbsp;+ <span style="color: #9B2233;">**SAPD**</span>?]): [+ left_coalition_saxony +]% 
+
+[? if srpd_r_saxony: Republican Coalition ([? if srpd_r_saxony: <span style="color: #fe9e00;">**SRPD**</span> + ?][? if z_r_saxony: <span style="color: #000000;">**[+ z_party_name +]**</span> + ?][? if not lvp_formed: <span style="color: #D3C24D;">**[+ ddp_name +]**</span> + <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + <span style="color: #11DD11;">**SLV**</span> + <span style="color: #b8996f;">**WP**</span> + <span style="color: #0075EB;">**VRP**</span>[? if kvp_formed and not aspd_dead:&nbsp;+ <span style="color: #0087DC;">**KVP**</span> ?][? if dnvp_ideology == "Moderate" and not aspd_dead:&nbsp;+ <span style="color: #3E88B3;">**DNVP**</span> ?]): [+ srpd_coalition_saxony +]% ?]
+
+[? if aspd_r_saxony: Moderate Coalition ([? if aspd_r_saxony: <span style="color: #fe9e00;">**ASPD**</span> + ?][? if z_r_saxony: <span style="color: #000000;">**[+ z_party_name +]**</span> + ?][? if not lvp_formed: <span style="color: #D3C24D;">**[+ ddp_name +]**</span> + <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + <span style="color: #11DD11;">**SLV**</span> + <span style="color: #b8996f;">**WP**</span> + <span style="color: #0075EB;">**VRP**</span>[? if kvp_formed:&nbsp;+ <span style="color: #0087DC;">**KVP**</span> ?][? if dnvp_ideology == "Moderate":&nbsp;+ <span style="color: #3E88B3;">**DNVP**</span> ?]): [+ aspd_coalition_saxony +]% ?]
 
 Grand Coalition (<span style="color: #c00000;">**SPD**</span> + [? if aspd_dead and srpd_formed: <span style="color: #F4A460;">**SRPD**</span> ?] [? if not aspd_dead or not srpd_formed: <span style="color: #fe9e00;">**ASPD**</span> ?] + [? if not lvp_formed: <span style="color: #D3C24D;">**[+ ddp_name +]**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?][? if z_r_saxony:&nbsp;+&nbsp;<span style="color: #000000;">**[+ z_party_name +]**</span> ?][? if not lvp_formed:&nbsp;+&nbsp;<span style="color: #C0A054;">**DVP**</span>?]): [+ spd_coalition_saxony +]% 
 
@@ -729,6 +826,8 @@ Grand Coalition (<span style="color: #c00000;">**SPD**</span> + [? if aspd_dead 
 [? if dnvp_ideology == "Radical": Bourgeois Coalition ([? if z_r_saxony: <span style="color: #000000;">**[+ z_party_name +]**</span> + ?][? if not lvp_formed: <span style="color: #D3C24D;">**[+ ddp_name +]**</span> + <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?][? if vnr_formed:&nbsp;+ <span style="color: #D3D3A9;">**VNR**</span> ?] + <span style="color: #b8996f;">**WP**</span> + <span style="color: #0075EB;">**VRP**</span>[? if csvd_formed:&nbsp;+ <span style="color: #8ED8E4;">**CSVD**</span> ?][? if kvp_formed:&nbsp;+ <span style="color: #0087DC;">**KVP**</span>?]): [+ true_bourgeois_coalition_saxony +]% ?]
 
 [? if saxony_no_majority_2: Right-wing Coalition ([? if z_r_saxony: <span style="color: #000000;">**[+ z_party_name +]**</span> + ?][? if not lvp_formed: <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + <span style="color: #b8996f;">**WP**</span> + <span style="color: #0075EB;">**VRP**</span>[? if kvp_formed:&nbsp;+ <span style="color: #0087DC;">**KVP**</span>?] + <span style="color: #11DD11;">**SLV**</span> + <span style="color: #3E88B3;">**DNVP**</span> + <span style="color: #7A3C00;">**NSDAP**</span>): [+ true_bourgeois_coalition_saxony +]% ?]
+
+[? if kpo_r_saxony > 0: Somehow, the <span style="color: #C43988;">**KPO**</span> has managed to secure an actual delegation in the Thuringian landtag? [? if kpd_leader != "Thälmann":The ?]<span style="color: #700000;">[+kpd_leader+]</span> won't like this...?]
 
 @saxony_coalition_menu
 on-arrival: {!
@@ -804,6 +903,9 @@ if ((Q.dvp_relation < (dvp_toleration_threshold + 5) && !Q.lvp_formed) || (Q.lvp
 - @continue_spd_majority
 - @continue_left_saxony
 - @continue_borko_saxony
+- @moderate_coalition_saxony
+- @continue_modko_saxony
+- @republican_coalition_saxony
 - @new_grand_coalition_saxony
 - @toleration_saxony
 - @true_bourgeois_coalition_saxony
@@ -861,7 +963,7 @@ on-arrival: saxony_spd = 1; saxony_groko = 0; saxony_toleration = 0; workers_nsd
 Somehow, the liberals are willing to form a coalition with us, without the increasingly <span style="color: #808080;">reactionary</span> <span style="color: #000000;">**CVP**</span> on board.
 
 @far_left_saxony
-title: The <span style="color: #700000;">**KPD**</span> will form a government[? if sapd_formed: with the <span style="color: #9B0000;">SAPD</span>?], with or without our participation.
+title: The <span style="color: #700000;">**KPD**</span> will form a government[? if sapd_formed: with the <span style="color: #9B2233;">SAPD</span>?], with or without our participation.
 subtitle: I-
 view-if: kpd_r_saxony + sapd_r_saxony >= 50
 on-arrival: dataminer_detected = 1; kpd_reichsex_sax = 1; kpd_relation = 65; workers_kpd += 5; workers_sapd += 5 if sapd_formed
@@ -938,7 +1040,7 @@ With our decline in popularity, and our party and the bourgeois refusing to gove
 title: Perhaps our splinter parties and the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> could be persuaded, in the name of stability?
 view-if: spd_r_saxony + sapd_r_saxony + aspd_r_saxony + srpd_r_saxony + ddp_r_saxony >= 50 
 choose-if: (kpd_relation >= 30 or (spd_r_saxony + aspd_r_saxony + srpd_r_saxony + ddp_r_saxony >= 50 and ddp_relation >= 80)) and ((ddp_relation >= 80 and (ddp_ideology == "Left") and left_strength < 20 and saxony_spd) or (ddp_relation >= 60 and spd_r_saxony + sapd_r_saxony + aspd_r_saxony >= 50) or (spd_r_saxony + sapd_r_saxony >= 50))
-unavailable-subtitle: [? if kpd_relation < 30 and sapd_formed: The <span style="color: #9B0000;">**SAPD**</span> refuses. ?][? if ddp_relation < 60 and (reformists_resign or not aspd_dead): The <span style="color: #fe9e00;">**ASPD**</span> refuses. ?][? if (ddp_relation < 80 or ddp_ideology != "Left" or not spd_r_saxony or left_strength >= 20) and not lvp_formed: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span> refuses. ?]
+unavailable-subtitle: [? if kpd_relation < 30 and sapd_formed: The <span style="color: #9B2233;">**SAPD**</span> refuses. ?][? if ddp_relation < 60 and (reformists_resign or not aspd_dead): The <span style="color: #fe9e00;">**ASPD**</span> refuses. ?][? if (ddp_relation < 80 or ddp_ideology != "Left" or not spd_r_saxony or left_strength >= 20) and not lvp_formed: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span> refuses. ?]
 on-arrival: saxony_spd = 1; saxony_spd_splinter = 1; pro_republic += 1; old_middle_ddp -= 2; new_middle_ddp -= 2; saxony_toleration = 0; saxony_groko = 0; red_saxony = 0; saxony_joever = 0; saxony_right_2 = 0; saxony_nsdap = 0; saxony_soclib = 0; saxony_nsdap_maj = 0; saxony_kpd = 0; saxony_spd_maj = 0
 
 We have cobbled together a majority coalition with other constitutional left-of-center parties.  Hopefully it lasts.
@@ -960,7 +1062,31 @@ choose-if: toleration_possible_saxony and mega_bourgeois_coalition_saxony >= 50 
 unavailable-subtitle: [? if not toleration_possible_saxony: The bourgeois parties won't even accept our toleration anymore. ?][? if mega_bourgeois_coalition_saxony < 50: Our toleration is no longer sufficient to secure a majority. ?][? if left_strength >= 35: Our Saxon chapter is refusing to cooperate. Again. ?][? if spd_r_saxony >= 50: An <span style="color: #c00000;">**SPD**</span> majority is now possible. ?]
 on-arrival: saxony_toleration = 1; pro_republic += 1; left_dissent += 10; workers_kpd += 2; workers_sapd += 2 if sapd_formed; workers_spd -= 3; unemployed_kpd += 3; unemployed_sapd += 3 if sapd_formed; unemployed_spd -= 5; saxony_groko = 0; red_saxony = 0; saxony_joever = 0; saxony_spd = 0; saxony_right_2 = 0; saxony_nsdap = 0; saxony_spd_splinter = 0; saxony_soclib = 0; saxony_nsdap_maj = 0; saxony_kpd = 0; saxony_spd_maj = 0
 
-Our toleration agreement in Saxony continues.  Our party's remaining leftist elements grow weary of this arrangement, and they are increasingly defecting to the <span style="color: #700000;">**KPD**</span> [? if sapd_formed: and <span style="color: #9B0000;">**SAPD**</span>?].  Nevertheless, we have at least avoided repeat elections.
+Our toleration agreement in Saxony continues.  Our party's remaining leftist elements grow weary of this arrangement, and they are increasingly defecting to the <span style="color: #700000;">**KPD**</span> [? if sapd_formed: and <span style="color: #9B2233;">**SAPD**</span>?].  Nevertheless, we have at least avoided repeat elections.
+
+@moderate_coalition_saxony
+title: A Moderate Coalition is formed!
+subtitle: The <span style="color: #fe9e00;">**ASPD**</span> no longer needs to rely on the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>.
+view-if: aspd_coalition_saxony >= 50 and not saxony_center and not aspd_dead
+on-arrival: saxony_center = 1; saxony_leader = "Heldt"; pro_republic += 2; rural_nsdap -= 2; old_middle_nsdap -= 2; rural_srpd += 2 if srpd_formed; rural_other += 2 if not srpd_formed; old_middle_srpd += 2 if srpd_formed; old_middle_other += 2 if not srpd_formed; workers_dnvp -= 2; unemployed_dnvp -= 2; workers_srpd += 2 if srpd_formed; workers_other += 2 if not srpd_formed; unemployed_srpd += 2 if srpd_formed; unemployed_other += 2 if not srpd_formed; reformist_strength += 10 if not srpd_formed;
+
+The surprisingly good results for the bourgeois parties[? if aspd_saxony_elections_vote >= 4:&nbsp;and <span style="color: #fe9e00;">**ASPD**</span>?] have allowed them and Heldt to continue governing without need of further reliance on the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>.
+
+@continue_modko_saxony
+title: The Moderate Coalition is maintained.
+subtitle: The <span style="color: #fe9e00;">**ASPD**</span>'s national-proletarian theory has proved surprisingly successful...
+view-if: aspd_coalition_saxony >= 50 and saxony_center and not aspd_dead
+on-arrival: saxony_center = 1; saxony_leader = "Heldt"; pro_republic += 2; rural_nsdap -= 2; old_middle_nsdap -= 2; rural_srpd += 2 if srpd_formed; rural_other += 2 if not srpd_formed; old_middle_srpd += 2 if srpd_formed; old_middle_other += 2 if not srpd_formed; workers_dnvp -= 2; unemployed_dnvp -= 2; workers_srpd += 2 if srpd_formed; workers_other += 2 if not srpd_formed; unemployed_srpd += 2 if srpd_formed; unemployed_other += 2 if not srpd_formed; reformist_strength += 10 if not srpd_formed;
+
+The surprisingly good results for the bourgeois parties[? if aspd_saxony_elections_vote >= 4:&nbsp;and <span style="color: #fe9e00;">**ASPD**</span>?] have allowed them and Heldt to continue governing without need of further reliance on the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>.
+
+@republican_coalition_saxony
+title: A Republican Coalition is formed!
+subtitle: The <span style="color: #fe9e00;">**SRPD**</span> has negotiated a coalition of the bourgeois left and center.
+view-if: srpd_coalition_saxony >= 50 and srpd_formed and aspd_dead
+on-arrival: saxony_republican = 1; saxony_leader = "Heldt"; pro_republic += 3; rural_nsdap -= 2; old_middle_nsdap -= 2; rural_dnf -= 2 if dnf_formed; old_middle_dnf -= 2 if dnf_formed; rural_srpd += 2; rural_other += 2; old_middle_srpd += 2; old_middle_other += 2; workers_dnvp -= 2; unemployed_dnvp -= 2; workers_kvp -= 2 if kvp_formed; unemployed_kvp -= 2 if kvp_formed; workers_srpd += 2; workers_other += 2; unemployed_srpd += 2; unemployed_other += 2;
+
+The surprisingly good results for the republican parties[? if srpd_saxony_elections_vote >= 4:&nbsp;and <span style="color: #fe9e00;">**SRPD**</span>?] have allowed them and Heldt to continue governing without need of further reliance on the anti-democratic parties.
 
 @continue_groko_saxony
 title: The [? if lvp_formed and stegerwald_path: <span style="color: #000000;">We</span><span style="color: #DD0000;">im</span><span style="color: #FFCC00;">ar</span>?][? if not lvp_formed or not stegerwald_path: Grand?] Coalition is maintained!
