@@ -2,7 +2,7 @@ title: Economic Investment
 new-page: true
 is-card: true
 tags: govt_affairs, cabinet
-on-arrival: economic_investment_timer += 8; month_actions += 1; tariffs_factor = 0.5-(0.1*tariffs); state_economy_factor = (1 + 0.3*nationalization_progress + 0.15*socializations); works_factor = (1 + 0.2*works_program); sci_factor = (1 + science_bonus/6)
+on-arrival: economic_investment_timer += 8; month_actions += 1; tariffs_factor = 0.75-(0.1*tariffs); state_economy_factor = (1 + 0.3*nationalization_progress + 0.15*socializations); works_factor = (1 + 0.2*works_program); sci_factor = (1 + science_bonus/6)
 view-if: spd_in_government = 1 and economic_minister_party == "SPD" and economic_investment_timer <= 0
 card-image: img/portraits/SchmidtRobert.jpg
 go-to: invest_domestic 
@@ -100,10 +100,10 @@ While <span style="color: #11457E;">Czech</span><span style="color: #FFFFFF;">os
 subtitle: Do we have a working relationship with them?
 unavailable-subtitle: [? if soviet_relation < 3: Our relations are too low. ?][? if soviet_export < 1: We need a working relationship with the <span style="color: #750e0e;">**Soviet Union**</span> for them to even consider this option. ?]
 choose-if: soviet_export == 1 and soviet_relation >= 3
-on-arrival: economic_growth += (1+return_to_normalcy)*tariffs_factor/state_economy_factor; inflation += tariffs_factor/state_economy_factor; kpd_relation += 10; left_dissent -= 10
+on-arrival: economic_growth += (1+return_to_normalcy)*tariffs_factor/state_economy_factor; inflation += tariffs_factor/state_economy_factor; kpd_relation += 10; left_dissent -= 10; hindenburg_angry += 15; z_relation -= 5; ddp_relation -= 5; dvp_relation -= 5; lvp_relation -= 5; dvp_right += 1; lvp_right += 1; ddp_right += 1; z_coalition_dissent += 1; dvp_coalition_dissent += 1; reichswehr_militancy += 0.1;
 max-visits: 1
 
-The economy of the <span style="color: #750e0e;">**Soviet Union**</span> is isolated from the global markets, which, obviously, complicates matters. Given its developing state, it would rather seek investments than offer them. However, given our working relationship, they are willing to conduct experiments with various forms of assistance, like providing qualified personnel and funding industry — provided it would contribute to exports.
+The economy of the <span style="color: #750e0e;">**Soviet Union**</span> is isolated from the global markets, which, obviously, complicates matters. Given its developing state, it would rather seek investments than offer them. However, given our working relationship, they are willing to conduct experiments with various forms of assistance, like providing qualified personnel and funding industry — provided it would contribute to exports. The bourgeois establishment still disapproves, uncomfortable with <span style="color: #750e0e;">Soviet</span> presence in Germany, even if it's restricted to isolated factories, and even if some of this cooperation serves to strengthen our military.
 
 @invest_usa
 subtitle: Are the <span style="color: #B31942;">United</span> <span style="color: #0A3161;">States</span> interested?
