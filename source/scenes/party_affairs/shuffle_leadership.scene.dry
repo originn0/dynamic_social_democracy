@@ -46,6 +46,11 @@ Appointing individual advisors will boost their respective faction’s loyalty a
 
 {!<span class="tooltip-text" title="Reformists are pragmatic participants in government, and seek to expand the welfare state and defend democracy.">Reformist</span>!} strength: [+ reformist_strength : strength +], dissent: [+ reformist_dissent : dissent +]
 
+{!
+    if (Q.neorevisionism):
+        {{!<span class="tooltip-text" title="Neorevisionists are a radical off-shoot of the reformist tendency, more concerned with opposing the Nazi threat than with Marxist dogma.">Neorevisionist</span>!} strength: [+ neorevisionist_strength : strength +], dissent: [+ neorevisionist_dissent : dissent +]}
+!}
+
 @rm_main_menu
 
 - #remove_advisor
@@ -197,7 +202,6 @@ go-to: rm_main_menu
 
 Wissell has been removed as an advisor. The Labor faction disapproves.
 
-
 @remove_woytinsky
 title: Remove Woytinsky
 view-if: woytinsky_advisor = 1
@@ -206,6 +210,15 @@ on-arrival: woytinsky_advisor = 0; labor_dissent += 7; n_advisors -= 1
 go-to: rm_main_menu
 
 Woytinsky has been removed as an advisor. The Labor faction disapproves.
+
+@remove_erkelenz
+title: Remove Erkelenz
+view-if: erkelenz_advisor = 1
+tags: remove_advisor
+on-arrival: erkelenz_advisor = 0; labor_dissent += 5; reformist_dissent += 2; n_advisors -= 1
+go-to: rm_main_menu
+
+Erkelenz has been removed as an advisor. The Labor and Reformist factions disapprove.
 
 # left
 
@@ -253,8 +266,6 @@ on-arrival: siemsen_advisor = 0; left_dissent += 7; n_advisors -= 1
 go-to: rm_main_menu
 
 Siemsen has been removed as an advisor. The Leftist faction disapproves.
-
-
 
 
 # neorevisionists
@@ -625,6 +636,18 @@ on-arrival: woytinsky_advisor = 1; n_advisors += 1; labor_strength += 3; labor_d
 go-to: advisor_menu
 
 Wladimir Woytinsky is now an advisor.
+
+@add_erkelenz
+title: Anton Erkelenz
+subtitle: Anton Erkelenz is a founder of the <span style="color: #D3C24D;">German Democratic Party</span> and an advocate for reconciling the labour movement with liberalism. {!<br><br>!}[? if difficulty < 0 : Actions - Organizing White-Collar Workers, Cooperation with the Liberals, Organizing Blue-Collar Workers, Cooperatives ?]
+is-card: true
+card-image: img/portraits/ErkelenzAnton.jpg
+tags: labor_advisor
+view-if: erkelenz_advisor = 0 and n_advisors < 3 and erkelenz_spd
+on-arrival: erkelenz_advisor = 1; n_advisors += 1; labor_strength += 3; labor_dissent -= 4
+go-to: advisor_menu
+
+Anton Erkelenz is now an advisor.
 
 
 # neorevisionist leaders
