@@ -1,0 +1,74 @@
+title: Anton Erkelenz
+is-pinned-card: true
+tags: advisor, labor
+card-image: img/portraits/ErkelenzAnton.jpg
+view-if: erkelenz_advisor = 1
+new-page: true 
+
+= Anton Erkelenz
+
+Anton Peter Erkelenz was a founding member of the <span style="color: #D3C24D;">German Democratic Party</span> and is a chairman of the <span style="color: #FFCC00;">liberal</span> Hirsch-Dunker trade unions. He is an advocate for reconciling liberalism and the labour movement, and he supports cooperatives and works councils. He joined <span style="color: #c00000">**SPD**</span> after the reformation of the <span style="color: #D3C24D;">**DDP**</span> into the <span style="color: #D3C24D;">**DStP**</span> due to the latter's shift to the right.
+
+- @lib_neuermittel
+- @libties_ddp
+- @libties_dvp
+- @libties_lvp
+- @lib_workers
+- @coops
+- @root: Return to main
+
+@lib_neuermittel
+title: Organizing white-collar workers
+subtitle: Improve our standing among the new middle class.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] 
+on-arrival: advisor_action_timer = 6; new_middle_spd += 6*(1-dissent); new_middle_ddp -= 4*(1-dissent); new_middle_dvp -= 2*(1-dissent); reformist_strength += 3;
+
+We have increased our organizing among <span style="color: #FFCC00;">liberal</span> white-collar workers.
+
+@libties_ddp
+title: Cooperation with the <span style="color: #D3C24D;">**[+ ddp_name +]**</span>
+view-if: not dvp_exist and not lvp_formed
+subtitle: Erkelenz has connections in the party he helped to create.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; ddp_relation += 8*(1 - dissent); ddp_left += 1; ddp_cohesion += 0.5;
+
+Erkelenz draws on his connections to steer his party of origin back where it belongs: closed to us and closer to the <span style="color: #000000;">rep</span><span style="color: #DD0000;">ubl</span><span style="color: #FFCC00;">ic</span>.
+
+@libties_lvp
+title: Cooperation with the <span style="color: #FFCC00;">**LVP**</span>
+view-if: lvp_formed
+subtitle: Erkelenz has connections in the <span style="color: #FFCC00;">liberal</span> movement.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; lvp_relation += 6*(1 - dissent); lvp_left += 1
+
+Erkelenz draws on his connections to steer the foremost <span style="color: #FFCC00;">liberal</span> party to its <span style="color: #FFCC00;">liberal</span> values.
+
+@libties_dvp
+title: Cooperation with the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> and the <span style="color: #C0A054;">**DVP**</span>
+view-if: not lvp_formed and dvp_exist
+subtitle: Erkelenz has connections in the <span style="color: #FFCC00;">liberal</span> movement.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; ddp_relation += 6*(1 - dissent); ddp_left += 0.5; dvp_relation += 4*(1-dissent); dvp_left += 1;
+
+Erkelenz draws on his connections to steer the <span style="color: #FFCC00;">liberal</span> parties to actual <span style="color: #FFCC00;">liberal</span> values.
+  
+@lib_workers
+title: Organizing blue-collar workers
+subtitle: Erkelenz' ties in Hirsch-Dunker trade unions give him sway in the <span style="color: #FFCC00;">liberal</span> worker movement.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] 
+on-arrival: advisor_action_timer = 6; workers_spd += 6*(1-dissent); workers_ddp -= 4*(1-dissent); workers_dvp -= 2*(1-dissent); reformist_strength += 3;
+
+We have increased our organizing among <span style="color: #FFCC00;">liberal</span> blue-collar workers.
+
+@org_coops_
+title: Workers' Cooperatives
+subtitle: Direct our associated workers' cooperatives.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if cooperatives == 0: We need to actually pass legislation helping cooperatives first. ?]
+choose-if: advisor_action_timer == 0 and cooperatives > 0
+on-arrival: advisor_action_timer = 6; org_coops_timer -= 6; last_advisor_action = 1
+go-to: org_coops
