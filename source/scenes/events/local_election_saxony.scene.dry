@@ -481,12 +481,14 @@ data = [{
     "seats": Math.round(Q.kpd_r_saxony * 0.96),
 }];
 
-data = data.concat([{
-    "id": "kpo",
-    "legend": "KPO",
-    "name": "KPO",
-    "seats": Math.round(Q.kpo_r_saxony * 0.96),
-}]);
+if (Q.kpo_r_saxony) {
+    data = data.concat([{
+        "id": "kpo",
+        "legend": "KPO",
+        "name": "KPO",
+        "seats": Math.round(Q.kpo_r_saxony * 0.96),
+    }]);
+}
 
 if (Q.sapd_formed && Q.sapd_r_saxony) {
     data.push({
