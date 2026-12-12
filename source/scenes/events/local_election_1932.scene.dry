@@ -134,13 +134,13 @@ if (Q.kpd_local_elections_vote + Q.sapd_local_elections_vote >= 16) {
 
 
 if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
-    Q.kpo_local_elections_vote = Q.kpd_local_elections_vote*0.10;
-    Q.kpd_local_elections_vote -= Q.kpo_local_elections_vote;
     if (Q.wittorf_exposed) {
-        let kpo_wittorf = Q.kpd_local_elections_vote*0.01;
-        Q.kpo_local_elections_vote += kpo_wittorf;
-        Q.kpd_local_elections_vote -= kpo_wittorf;
+        Q.kpo_local_elections_vote = Q.kpd_local_elections_vote*0.11;
+    } else {
+        Q.kpo_local_elections_vote = Q.kpd_local_elections_vote*0.10;
     }
+
+    Q.kpd_local_elections_vote -= Q.kpo_local_elections_vote;
 }
 
 if (Q.sapd_formed) {
@@ -182,8 +182,8 @@ if (Q.sapd_formed) {
 } else {
      if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
         let kpo_share = ((Q.pro_republic / 100) + (Q.kpd_relation / 100)) / 100;
-        Q.kpo_local_elections_vote += kpd_share * Q.kpd_local_elections_vote;
-        Q.kpd_local_elections_vote -= kpd_share * Q.kpd_local_elections_vote;
+        Q.kpo_local_elections_vote += kpo_share * Q.kpd_local_elections_vote;
+        Q.kpd_local_elections_vote -= kpo_share * Q.kpd_local_elections_vote;
      }
 }
 
@@ -472,13 +472,13 @@ if (Q.kvp_r_bavaria) Q.total_r_bavaria += Q.kvp_r_bavaria;
 if (Q.dnf_r_bavaria) Q.total_r_bavaria += Q.dnf_r_bavaria;
 
 if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony > 0 && Q.kpo_r_thuringia > 0) {
-    Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*0.14;
-    Q.kpd_bavaria_elections_vote -= Q.kpo_bavaria_elections_vote;
     if (Q.wittorf_exposed) {
-        let kpo_wittorf = Q.kpd_bavaria_elections_vote*0.01;
-        Q.kpo_bavaria_elections_vote += kpo_wittorf;
-        Q.kpd_bavaria_elections_vote -= kpo_wittorf;
+        Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*0.15;
+    } else {
+        Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*0.14;
     }
+    
+    Q.kpd_bavaria_elections_vote -= Q.kpo_bavaria_elections_vote;
 }
 
 if (Q.sapd_formed) {
@@ -505,6 +505,20 @@ if (Q.sapd_formed) {
         } else {
             Q.kpo_bavaria_elections_vote += kpo_share * Q.kpo_bavaria_elections_vote;
             Q.sapd_bavaria_elections_vote += sapd_share * Q.kpo_bavaria_elections_vote;
+        }
+        
+
+        if (Q.kpo_bavaria_elections_vote >= 3.3) {
+            if (Q.wittorf_exposed) {
+                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.15;
+            } else {
+                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.14;
+            }
+
+            Q.kpd_r_bavaria -= Q.kpo_r_bavaria;
+            let kpo_seats = Q.sapd_r_bavaria*kpo_share;
+            Q.kpo_r_bavaria += kpo_seats;
+            Q.sapd_r_bavaria -= kpo_seats;
         }
     } else {
         let kpd_socialism = (Q.socialism - 10);
@@ -534,21 +548,23 @@ if (Q.sapd_formed) {
 } else {
      if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
         let kpo_share = ((Q.pro_republic / 100) + (Q.kpd_relation / 100)) / 100;
-        Q.kpo_bavaria_elections_vote += kpd_share * Q.kpd_bavaria_elections_vote;
-        Q.kpd_bavaria_elections_vote -= kpd_share * Q.kpd_bavaria_elections_vote;
-     }
+        Q.kpo_bavaria_elections_vote += kpo_share * Q.kpd_bavaria_elections_vote;
+        Q.kpd_bavaria_elections_vote -= kpo_share * Q.kpd_bavaria_elections_vote;
+
+        if (Q.kpo_bavaria_elections_vote >= 1.4) {
+            if (Q.wittorf_exposed) {
+                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.15;
+            } else {
+                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.14;
+            }
+            Q.kpo_r_bavaria += kpo_share*Q.kpd_r_bavaria
+            Q.kpd_r_bavaria -= Q.kpo_r_bavaria;
+        }
+    }
 }
 
-if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia && Q.kpo_bavaria_elections_vote >= 3.3) {
-    Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.14;
-    Q.kpd_r_bavaria -= Q.kpo_r_bavaria;
-    let kpo_seats = Q.sapd_r_bavaria*kpo_share;
-    Q.kpo_r_bavaria += kpo_seats;
-    Q.sapd_r_bavaria -= kpo_seats;
-}
-
-if (Q.sapd_r_thuringia < 3.2) Q.sapd_r_thuringia = 0;
-if (Q.kpd_r_thuringia < 3.2) Q.kpd_r_thuringia = 0;
+if (Q.sapd_r_bavaria < 3.2) Q.sapd_r_bavaria = 0;
+if (Q.kpd_r_bavaria < 3.2) Q.kpd_r_bavaria = 0;
 
 Q.total_r_bavaria = 0;
 
@@ -1074,13 +1090,13 @@ if (Q.kvp_wurttemberg_elections_vote >= 3.3) Q.kvp_r_wurttemberg = Q.kvp_wurttem
 if (Q.dnf_wurttemberg_elections_vote >= 3.3) Q.dnf_r_wurttemberg = Q.dnf_wurttemberg_elections_vote;
 
 if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony > 0 && Q.kpo_r_thuringia > 0) {
-    Q.kpo_wurttemberg_elections_vote = Q.kpd_wurttemberg_elections_vote*0.16;
-    Q.kpd_wurttemberg_elections_vote -= Q.kpo_wurttemberg_elections_vote;
     if (Q.wittorf_exposed) {
-        let kpo_wittorf = Q.kpd_wurttemberg_elections_vote*0.01;
-        Q.kpo_wurttemberg_elections_vote += kpo_wittorf;
-        Q.kpd_wurttemberg_elections_vote -= kpo_wittorf;
+        Q.kpo_wurttemberg_elections_vote = Q.kpd_wurttemberg_elections_vote*0.17;
+    } else {
+            Q.kpo_wurttemberg_elections_vote = Q.kpd_wurttemberg_elections_vote*0.16;
     }
+
+    Q.kpd_wurttemberg_elections_vote -= Q.kpo_wurttemberg_elections_vote;
 }
 
 if (Q.sapd_formed) {
@@ -1112,7 +1128,12 @@ if (Q.sapd_formed) {
         }
 
         if (Q.kpo_wurttemberg_elections_vote >= 3.3) {
-            Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.16;
+            if (Q.wittorf_exposed) {
+                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.05;
+            } else {
+                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.04;
+            }
+
             Q.kpd_r_wurttemberg -= Q.kpo_r_wurttemberg;
             let kpo_seats = Q.sapd_r_wurttemberg*kpo_share;
             Q.kpo_r_wurttemberg += kpo_seats;
@@ -1146,13 +1167,24 @@ if (Q.sapd_formed) {
 } else {
      if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
         let kpo_share = ((Q.pro_republic / 100) + (Q.kpd_relation / 100)) / 100;
-        Q.kpo_wurttemberg_elections_vote += kpd_share * Q.kpd_wurttemberg_elections_vote;
-        Q.kpd_wurttemberg_elections_vote -= kpd_share * Q.kpd_wurttemberg_elections_vote;
-     }
+        Q.kpo_wurttemberg_elections_vote += kpo_share * Q.kpd_wurttemberg_elections_vote;
+        Q.kpd_wurttemberg_elections_vote -= kpo_share * Q.kpd_wurttemberg_elections_vote;
+
+        if (Q.kpo_wurttemberg_elections_vote >= 1.4) {
+            if (Q.wittorf_exposed) {
+                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.17;
+            } else {
+                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.16;
+            }
+
+            Q.kpo_r_wurttemberg += kpo_share*Q.kpd_r_wurttemberg
+            Q.kpd_r_wurttemberg -= Q.kpo_r_wurttemberg;
+        }
+    }
 }
 
-if (Q.sapd_r_thuringia < 3.2) Q.sapd_r_thuringia = 0;
-if (Q.kpd_r_thuringia < 3.2) Q.kpd_r_thuringia = 0;
+if (Q.sapd_r_wurttemberg < 3.2) Q.sapd_r_wurttemberg = 0;
+if (Q.kpd_r_wurttemberg < 3.2) Q.kpd_r_wurttemberg = 0;
 
 Q.total_r_wurttemberg = 0;
 
