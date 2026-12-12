@@ -356,6 +356,11 @@ if (Q.total_r_thuringia > 0) {
     Q.dnf_r_thuringia = (Q.dnf_r_thuringia / Q.total_r_thuringia) * 100;
 }
 
+
+Q.sapd_r_thuringia = (Q.sapd_r_thuringia != undefined ? parseFloat(Q.sapd_r_thuringia.toFixed(1)) : 0);
+Q.kpd_r_thuringia = (Q.kpd_r_thuringia != undefined ? parseFloat(Q.kpd_r_thuringia.toFixed(1)) : 0);
+Q.kpo_r_thuringia = (Q.kpo_r_thuringia != undefined ? parseFloat(Q.kpo_r_thuringia.toFixed(1)) : 0);
+
 Q.spd_thuringia_elections_vote = (Q.spd_thuringia_elections_vote != undefined ? parseFloat(Q.spd_thuringia_elections_vote.toFixed(1)) : 0);
 Q.sapd_thuringia_elections_vote = (Q.sapd_thuringia_elections_vote != undefined ? parseFloat(Q.sapd_thuringia_elections_vote.toFixed(1)) : 0);
 Q.srpd_thuringia_elections_vote = (Q.srpd_thuringia_elections_vote != undefined ? parseFloat(Q.srpd_thuringia_elections_vote.toFixed(1)) : 0);
@@ -428,8 +433,6 @@ Q.other_r_thuringia = Q.farm_r_thuringia + Q.wp_r_thuringia;
 Q.farm_thuringia_elections_vote = (Q.farm_thuringia_elections_vote != undefined ? parseFloat(Q.farm_thuringia_elections_vote.toFixed(1)) : 0);
 Q.wp_thuringia_elections_vote = (Q.wp_thuringia_elections_vote != undefined ? parseFloat(Q.wp_thuringia_elections_vote.toFixed(1)) : 0);
 Q.true_other_thuringia_elections_vote = (Q.true_other_thuringia_elections_vote != undefined ? parseFloat(Q.true_other_thuringia_elections_vote.toFixed(1)) : 0);
-Q.kpo_thuringia_elections_vote = (Q.kpo_thuringia_elections_vote != undefined ? parseFloat(Q.kpo_thuringia_elections_vote.toFixed(1)) : 0);
-Q.kpd_thuringia_elections_vote = (Q.kpd_thuringia_elections_vote != undefined ? parseFloat(Q.kpd_thuringia_elections_vote.toFixed(1)) : 0);
 
 Q.left_coalition_thuringia = parseFloat((Q.spd_r_thuringia + Q.kpd_r_thuringia + Q.kpo_r_thuringia + Q.sapd_r_thuringia).toFixed(1));
 Q.bourgeois_coalition_thuringia = parseFloat((Q.z_r_thuringia + Q.ddp_r_thuringia + Q.dvp_r_thuringia + Q.lvp_r_thuringia + Q.kvp_r_thuringia + Q.other_r_thuringia + Q.dnvp_r_thuringia).toFixed(1));
