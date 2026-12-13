@@ -132,14 +132,11 @@ if (Q.kpd_local_elections_vote + Q.sapd_local_elections_vote >= 16) {
     Q.hindenburg_angry_bruning += 50;
 }
 
+let kpd_right_local = 0.10;
+if (Q.wittorf_exposed) kpd_right_local += 0.01;
 
 if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony && Q.kpo_r_thuringia) {
-    if (Q.wittorf_exposed) {
-        Q.kpo_local_elections_vote = Q.kpd_local_elections_vote*0.11;
-    } else {
-        Q.kpo_local_elections_vote = Q.kpd_local_elections_vote*0.10;
-    }
-
+    Q.kpo_local_elections_vote = Q.kpd_local_elections_vote*kpd_right_local;
     Q.kpd_local_elections_vote -= Q.kpo_local_elections_vote;
 }
 
@@ -455,13 +452,11 @@ if (Q.other_bavaria_elections_vote >= 3.3) Q.other_r_bavaria = Q.other_bavaria_e
 if (Q.kvp_bavaria_elections_vote >= 3.3) Q.kvp_r_bavaria = Q.kvp_bavaria_elections_vote;
 if (Q.dnf_bavaria_elections_vote >= 3.3) Q.dnf_r_bavaria = Q.dnf_bavaria_elections_vote;
 
+let kpd_right_bavaria = 0.14;
+if (Q.wittorf_exposed) kpd_right_bavaria += 0.01;
+
 if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony > 0 && Q.kpo_r_thuringia > 0) {
-    if (Q.wittorf_exposed) {
-        Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*0.15;
-    } else {
-        Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*0.14;
-    }
-    
+    Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*kpd_right_bavaria;
     Q.kpd_bavaria_elections_vote -= Q.kpo_bavaria_elections_vote;
 }
 
@@ -493,12 +488,7 @@ if (Q.sapd_formed) {
         
 
         if (Q.kpo_bavaria_elections_vote >= 3.3) {
-            if (Q.wittorf_exposed) {
-                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.15;
-            } else {
-                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.14;
-            }
-
+            Q.kpo_r_bavaria = Q.kpd_r_bavaria*kpd_right_bavaria;
             Q.kpd_r_bavaria -= Q.kpo_r_bavaria;
             let kpo_seats = Q.sapd_r_bavaria*kpo_share;
             Q.kpo_r_bavaria += kpo_seats;
@@ -536,11 +526,7 @@ if (Q.sapd_formed) {
         Q.kpd_bavaria_elections_vote -= kpo_share * Q.kpd_bavaria_elections_vote;
 
         if (Q.kpo_bavaria_elections_vote >= 1.4) {
-            if (Q.wittorf_exposed) {
-                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.15;
-            } else {
-                Q.kpo_r_bavaria = Q.kpd_r_bavaria*0.14;
-            }
+            Q.kpo_r_bavaria = Q.kpd_r_bavaria*kpd_right_bavaria;
             Q.kpo_r_bavaria += kpo_share*Q.kpd_r_bavaria
             Q.kpd_r_bavaria -= Q.kpo_r_bavaria;
         }
@@ -630,11 +616,7 @@ function allocateSeats(percentages, totalSeats = 128) {
     remainders.sort((a, b) => b.remainder - a.remainder);
 
     for (let i = 0; i < seatsToDistribute; i++) {
-        if (i < sanityCheck) {
-            flooredSeats[remainders[i].party]++;
-        } else {
-            flooredSeats[remainders[i-sanityCheck].party]++;
-        }
+        flooredSeats[remainders[i].party]++;
     }
 
     return flooredSeats;
@@ -657,13 +639,6 @@ const inputPercentages = {
     kvp_r_bavaria: Q.kvp_r_bavaria,
     dnf_r_bavaria: Q.dnf_r_bavaria
 };
-
-// increment by 1 when you add a party to inputPercentages
-// this is a really dumb fix
-// technically this doesn't even fix it
-// but I'd be impressed if anyone ever gets it again
-// like, if someone ever gets it, I'd rather make an event for it
-const sanityCheck = 15;
 
 const allocatedSeats = allocateSeats(inputPercentages);
 
@@ -1103,13 +1078,11 @@ if (Q.other_wurttemberg_elections_vote >= 3.3) Q.other_r_wurttemberg = Q.other_w
 if (Q.kvp_wurttemberg_elections_vote >= 3.3) Q.kvp_r_wurttemberg = Q.kvp_wurttemberg_elections_vote;
 if (Q.dnf_wurttemberg_elections_vote >= 3.3) Q.dnf_r_wurttemberg = Q.dnf_wurttemberg_elections_vote;
 
-if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony > 0 && Q.kpo_r_thuringia > 0) {
-    if (Q.wittorf_exposed) {
-        Q.kpo_wurttemberg_elections_vote = Q.kpd_wurttemberg_elections_vote*0.17;
-    } else {
-            Q.kpo_wurttemberg_elections_vote = Q.kpd_wurttemberg_elections_vote*0.16;
-    }
+let kpd_right_wurttemberg = 0.10;
+if (Q.wittorf_exposed) kpd_right_wurttemberg += 0.01;
 
+if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony > 0 && Q.kpo_r_thuringia > 0) {
+    Q.kpo_wurttemberg_elections_vote = Q.kpd_wurttemberg_elections_vote*kpd_right_wurttemberg;
     Q.kpd_wurttemberg_elections_vote -= Q.kpo_wurttemberg_elections_vote;
 }
 
@@ -1142,12 +1115,7 @@ if (Q.sapd_formed) {
         }
 
         if (Q.kpo_wurttemberg_elections_vote >= 3.3) {
-            if (Q.wittorf_exposed) {
-                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.05;
-            } else {
-                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.04;
-            }
-
+            Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*kpd_right_wurttemberg;
             Q.kpd_r_wurttemberg -= Q.kpo_r_wurttemberg;
             let kpo_seats = Q.sapd_r_wurttemberg*kpo_share;
             Q.kpo_r_wurttemberg += kpo_seats;
@@ -1185,12 +1153,7 @@ if (Q.sapd_formed) {
         Q.kpd_wurttemberg_elections_vote -= kpo_share * Q.kpd_wurttemberg_elections_vote;
 
         if (Q.kpo_wurttemberg_elections_vote >= 1.4) {
-            if (Q.wittorf_exposed) {
-                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.17;
-            } else {
-                Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*0.16;
-            }
-
+            Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*kpd_right_wurttemberg;
             Q.kpo_r_wurttemberg += kpo_share*Q.kpd_r_wurttemberg
             Q.kpd_r_wurttemberg -= Q.kpo_r_wurttemberg;
         }
