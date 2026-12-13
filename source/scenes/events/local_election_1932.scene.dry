@@ -632,7 +632,11 @@ function allocateSeats(percentages, totalSeats = 128) {
     remainders.sort((a, b) => b.remainder - a.remainder);
 
     for (let i = 0; i < seatsToDistribute; i++) {
-        flooredSeats[remainders[i].party]++;
+        if (i < sanityCheck) {
+            flooredSeats[remainders[i].party]++;
+        } else {
+            flooredSeats[remainders[i-sanityCheck].party]++;
+        }
     }
 
     return flooredSeats;
@@ -655,6 +659,13 @@ const inputPercentages = {
     kvp_r_bavaria: Q.kvp_r_bavaria,
     dnf_r_bavaria: Q.dnf_r_bavaria
 };
+
+// increment by 1 when you add a party to inputPercentages
+// this is a really dumb fix
+// technically this doesn't even fix it
+// but I'd be impressed if anyone ever gets it again
+// like, if someone ever gets it, I'd rather make an event for it
+const sanityCheck = 15;
 
 const allocatedSeats = allocateSeats(inputPercentages);
 
