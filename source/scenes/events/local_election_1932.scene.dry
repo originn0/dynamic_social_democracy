@@ -455,22 +455,6 @@ if (Q.other_bavaria_elections_vote >= 3.3) Q.other_r_bavaria = Q.other_bavaria_e
 if (Q.kvp_bavaria_elections_vote >= 3.3) Q.kvp_r_bavaria = Q.kvp_bavaria_elections_vote;
 if (Q.dnf_bavaria_elections_vote >= 3.3) Q.dnf_r_bavaria = Q.dnf_bavaria_elections_vote;
 
-Q.total_r_bavaria = 0;
-
-if (Q.spd_r_bavaria) Q.total_r_bavaria += Q.spd_r_bavaria;
-if (Q.sapd_r_bavaria) Q.total_r_bavaria += Q.sapd_r_bavaria;
-if (Q.srpd_r_bavaria) Q.total_r_bavaria += Q.srpd_r_bavaria;
-if (Q.kpd_r_bavaria) Q.total_r_bavaria += Q.kpd_r_bavaria;
-if (Q.ddp_r_bavaria) Q.total_r_bavaria += Q.ddp_r_bavaria;
-if (Q.lvp_r_bavaria) Q.total_r_bavaria += Q.lvp_r_bavaria;
-if (Q.z_r_bavaria) Q.total_r_bavaria += Q.z_r_bavaria;
-if (Q.dvp_r_bavaria) Q.total_r_bavaria += Q.dvp_r_bavaria;
-if (Q.dnvp_r_bavaria) Q.total_r_bavaria += Q.dnvp_r_bavaria;
-if (Q.nsdap_r_bavaria) Q.total_r_bavaria += Q.nsdap_r_bavaria;
-if (Q.other_r_bavaria) Q.total_r_bavaria += Q.other_r_bavaria;
-if (Q.kvp_r_bavaria) Q.total_r_bavaria += Q.kvp_r_bavaria;
-if (Q.dnf_r_bavaria) Q.total_r_bavaria += Q.dnf_r_bavaria;
-
 if (Q.kpd_leader == "Thälmann" && Q.kpo_r_saxony > 0 && Q.kpo_r_thuringia > 0) {
     if (Q.wittorf_exposed) {
         Q.kpo_bavaria_elections_vote = Q.kpd_bavaria_elections_vote*0.15;
@@ -563,10 +547,24 @@ if (Q.sapd_formed) {
     }
 }
 
+Q.total_r_bavaria = 0;
+
+if (Q.spd_r_bavaria) Q.total_r_bavaria += Q.spd_r_bavaria;
+if (Q.sapd_r_bavaria) Q.total_r_bavaria += Q.sapd_r_bavaria;
+if (Q.srpd_r_bavaria) Q.total_r_bavaria += Q.srpd_r_bavaria;
+if (Q.kpd_r_bavaria) Q.total_r_bavaria += Q.kpd_r_bavaria;
+if (Q.kpo_r_bavaria) Q.total_r_bavaria += Q.kpo_r_bavaria;
+if (Q.ddp_r_bavaria) Q.total_r_bavaria += Q.ddp_r_bavaria;
+if (Q.lvp_r_bavaria) Q.total_r_bavaria += Q.lvp_r_bavaria;
+if (Q.z_r_bavaria) Q.total_r_bavaria += Q.z_r_bavaria;
+if (Q.dvp_r_bavaria) Q.total_r_bavaria += Q.dvp_r_bavaria;
+if (Q.dnvp_r_bavaria) Q.total_r_bavaria += Q.dnvp_r_bavaria;
+if (Q.nsdap_r_bavaria) Q.total_r_bavaria += Q.nsdap_r_bavaria;
+if (Q.other_r_bavaria) Q.total_r_bavaria += Q.other_r_bavaria;
+if (Q.kvp_r_bavaria) Q.total_r_bavaria += Q.kvp_r_bavaria;
+if (Q.dnf_r_bavaria) Q.total_r_bavaria += Q.dnf_r_bavaria;
 if (Q.sapd_r_bavaria < 3.2) Q.sapd_r_bavaria = 0;
 if (Q.kpd_r_bavaria < 3.2) Q.kpd_r_bavaria = 0;
-
-Q.total_r_bavaria = 0;
 
 if (Q.total_r_bavaria > 0) {
     Q.spd_r_bavaria = (Q.spd_r_bavaria / Q.total_r_bavaria) * 100;
@@ -1208,7 +1206,7 @@ if (Q.spd_r_wurttemberg) Q.total_r_wurttemberg += Q.spd_r_wurttemberg;
 if (Q.sapd_r_wurttemberg) Q.total_r_wurttemberg += Q.sapd_r_wurttemberg;
 if (Q.srpd_r_wurttemberg) Q.total_r_wurttemberg += Q.srpd_r_wurttemberg;
 if (Q.kpd_r_wurttemberg) Q.total_r_wurttemberg += Q.kpd_r_wurttemberg;
-if (Q.kpo_r_wurttemberg) Q.total_r_wurttemberg += Q.kpd_r_wurttemberg;
+if (Q.kpo_r_wurttemberg) Q.total_r_wurttemberg += Q.kpo_r_wurttemberg;
 if (Q.ddp_r_wurttemberg) Q.total_r_wurttemberg += Q.ddp_r_wurttemberg;
 if (Q.lvp_r_wurttemberg) Q.total_r_wurttemberg += Q.lvp_r_wurttemberg;
 if (Q.z_r_wurttemberg) Q.total_r_wurttemberg += Q.z_r_wurttemberg;
