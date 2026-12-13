@@ -14,6 +14,7 @@ Hilferding is an economist and a disciple of Karl Kautsky. Originating from Vien
 - @toleration
 - @finance_ministry_
 - @economic_democracy_
+- @org_coops_
 - @root: Return to main
 
 @against_right_and_left
@@ -49,3 +50,11 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 choose-if: advisor_action_timer == 0 and spd_in_government == 1 and (economic_minister_party == "SPD" or finance_minister_party == "SPD") and (labor_minister_party == "SPD")
 on-arrival: advisor_action_timer = 6; economic_democracy_timer -= 10; last_advisor_action = 1
 go-to: economic_democracy
+
+@org_coops_
+title: Workers' Cooperatives
+subtitle: Direct our associated workers' cooperatives.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if cooperatives == 0: We need to actually pass legislation helping cooperatives first. ?]
+choose-if: advisor_action_timer == 0 and cooperatives > 0
+on-arrival: advisor_action_timer = 6; org_coops_timer -= 6; last_advisor_action = 1
+go-to: org_coops
