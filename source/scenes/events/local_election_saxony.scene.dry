@@ -825,7 +825,7 @@ As one of the most left-wing and industrial states in Germany, we will use our l
 @no_majority
 title: No majority can be found!
 subtitle: [? if bourgeois_coalition_saxony < 50 and spd_coalition_saxony < 50: All possible coalitions lack a majority. ?][? if spd_coalition_saxony >= 50 and not spd_coalition_possible_saxony: The bourgeois parties are antagonistic to our Saxon organization. ?][? if spd_coalition_saxony >= 50 and left_strength >= 15: Our party itself rejects the possibility of a majority coalition with the liberals. ?]
-view-if: bourgeois_coalition_saxony < 50 and (not spd_coalition_possible_saxony or left_strength >= 15)
+view-if: bourgeois_coalition_saxony < 50 and (spd_coalition_saxony < 50 or (not spd_coalition_possible_saxony or left_strength >= 15))
 on-arrival: {!
 let dvp_toleration_threshold = 30;
 let lvp_toleration_threshold = 40;
