@@ -271,7 +271,7 @@ go-to: menu
 
 [? if (reichswehr_goal = 1 and kpd_demands_federal = 1) : - Reduce funding for the Reichswehr. - [? if reichswehr_goal_completed : done ?][? if not reichswehr_goal_completed: pending ?] ?]
 
-[? if kpd_demands_federal = 1 : They are willing to grant us [+ kpd_ultimatum_timer +] months and will likely call a vote of no confidence if we do not carry the following policies out. ?]
+[? if kpd_demands_federal = 1 : They are willing to grant us [+ kpd_ultimatum_timer +] months and will likely call a vote of no confidence if we aren't done by then. ?]
 
 [? if ((kpd_demands_prussia = 1) and (kpd_demands_federal = 1)) : Furthermore, ?][? if kpd_demands_prussia = 1: <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span> is currently tolerating our government in Prussia. They expect us to carry out the following policies: ?]
 
@@ -283,7 +283,7 @@ go-to: menu
 
 [? if (free_kpd_goal_seen_prussia = 1 and kpd_demands_prussia = 1) : - Protect <span style="color: #700000;">communist</span> demonstrations. - [? if free_kpd_goal_prussia <= 0: done ?][? if free_kpd_goal_prussia >= 1: pending ?] ?]
 
-[? if kpd_demands_prussia = 1 : They are willing to grant us [+ kpd_ultimatum_prussia_timer +] months and will likely call a vote of no confidence if we do not carry the following policies out. ?]
+[? if kpd_demands_prussia = 1 : They are willing to grant us [+ kpd_ultimatum_prussia_timer +] months and will likely call a vote of no confidence if we aren't done by then. ?]
 
 @demographics
 go-to: menu
