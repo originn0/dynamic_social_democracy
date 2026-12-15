@@ -275,11 +275,10 @@ Q.dnf_r_saxony = (Q.dnf_r_saxony != undefined ? parseFloat(Q.dnf_r_saxony.toFixe
 if (Q.srpd_formed && Q.aspd_dead) {
     Q.srpd_saxony_elections_vote = Q.srpd_saxony_elections_vote + Q.aspd_saxony_elections_vote;
     Q.srpd_r_saxony = Q.srpd_r_saxony + Q.aspd_r_saxony;
+} else if (!Q.srpd_formed) {
+    Q.spd_saxony_elections_vote = Q.spd_saxony_elections_vote + Q.aspd_saxony_elections_vote;
+    Q.spd_r_saxony = Q.spd_r_saxony + Q.aspd_r_saxony;
 } else {
-    if (!Q.srpd_formed) {
-        Q.srpd_saxony_elections_vote = 0;
-    }
-
     let aspd_share = (Q.nationalism-60)/1000.0;
     let spd_share = 1 - aspd_share;
 
