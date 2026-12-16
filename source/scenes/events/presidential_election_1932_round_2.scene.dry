@@ -405,7 +405,11 @@ if (Q.spd_campaign) {
             Q.nsdap_presidential_votes += Q.kpd_normalized * 0.05;
         }
         if (Q.sapd_formed && Q.sapd_votes) {
-            Q.thalmann_votes += Q.sapd_normalized;
+            if (Q.sapd_support_spd) {
+                Q.spd_president_votes += Q.sapd_normalized;
+            } else {
+                Q.thalmann_votes += Q.sapd_normalized;
+            }
         }
     }
 } else if (Q.spd_support_thalmann) {
