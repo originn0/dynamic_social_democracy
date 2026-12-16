@@ -1,7 +1,7 @@
 title: [+ year +] Presidential Elections
 new-page: true
 view-if: rubicon_president_week == week and rubicon_president_month == month and rubicon_president_year == year
-on-arrival: round = 0; spd_candidate = "Eckener"; kpd_candidate = "Boycott"; z_candidate = "Adenauer"; ddp_candidate = "Gessler"; lvp_candidate = "Gessler"; nsdap_candidate = "Seeckt"; dnvp_candidate = "Seeckt"; dvp_candidate = "Gessler"; other_candidate = "Seeckt"; is_unity_candidate = 0; sapd_candidate = kpd_candidate; kvp_candidate = dnvp_candidate; dnf_candidate = dnvp_candidate
+on-arrival: convince_kpd_seen = 0; round = 0; spd_candidate = "Eckener"; kpd_candidate = "Boycott"; z_candidate = "Adenauer"; ddp_candidate = "Gessler"; lvp_candidate = "Gessler"; nsdap_candidate = "Seeckt"; dnvp_candidate = "Seeckt"; dvp_candidate = "Gessler"; other_candidate = "Seeckt"; is_unity_candidate = 0; sapd_candidate = kpd_candidate; kvp_candidate = dnvp_candidate; dnf_candidate = dnvp_candidate
 max-visits: 1
 on-display: {!  
     var cardEl = document.createElement('div');  
@@ -103,6 +103,9 @@ view-if: round = 0
 - @convince_lvp_unity
 - @convince_lvp_spd
 - @convince_dvp_unity
+- @convince_srpd_unity
+- @convince_srpd_spd
+- @convince_sapd_spd
 - @convince_kpd_spd
 - @round_1: Let the voting begin.
 
@@ -182,44 +185,98 @@ With our resources, the [? if z_party_name != "CVP": <span style="color: #000000
 @convince_ddp_unity
 title: Convince the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> to support [+ spd_candidate +].
 view-if: (spd_candidate = "Eckener" or spd_candidate = "Adenauer") and ddp_candidate != spd_candidate and not lvp_formed
-on-arrival: ddp_candidate = spd_candidate if ddp_relation >= 40
+on-arrival: ddp_candidate = spd_candidate if ddp_relation >= 40; srpd_candidate = spd_campaign if srpd_formed and ddp_relation >= 40;
 go-to: r1_menu if round = 0; r2_campaigning if round > 0
 max-visits: 1
 
-[? if ddp_candidate = spd_candidate: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if ddp_candidate = spd_candidate: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span> is easily persuaded to support [+ spd_candidate +][? if srpd_formed and not srpd_support_spd:, in response, the <span style="color: #F4A460;">**SRPD**</span> have announced their support in kind?]! ?]
 [? if ddp_candidate != spd_candidate: Unfortunately, the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> is unwilling to support [+ spd_candidate +]. The <span style="color: #000000;">We</span><span style="color: #DD0000;">im</span><span style="color: #FFCC00;">ar</span> Coalition seems to be fracturing. ?]
 
 
 @convince_ddp_spd
 title: Convince the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> to support [+ spd_candidate +].
 view-if: (spd_candidate = "Grzesinski" or spd_candidate = "Wels") and ddp_candidate != spd_candidate and not lvp_formed
-on-arrival: ddp_candidate = spd_candidate if ddp_relation >= 60
+on-arrival: ddp_candidate = spd_candidate if ddp_relation >= 60; srpd_candidate = spd_campaign if srpd_formed and ddp_relation >= 60;
 go-to: r1_menu if round = 0; r2_campaigning if round > 0
 max-visits: 1
 
-[? if ddp_candidate = spd_candidate: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if ddp_candidate = spd_candidate: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span> is easily persuaded to support [+ spd_candidate +][? if srpd_formed and not srpd_support_spd:, in response, the <span style="color: #F4A460;">**SRPD**</span> have announced their support in kind?]! ?]
 [? if ddp_candidate != spd_candidate: Unfortunately, the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> is unwilling to support [+ spd_candidate +]. ?]
 
 @convince_lvp_unity
 title: Convince the <span style="color: #FFCC00;">**LVP**</span> to support [+ spd_candidate +].
 view-if: (spd_candidate = "Eckener" or spd_candidate = "Adenauer") and lvp_candidate != spd_candidate and lvp_formed
-on-arrival: lvp_candidate = spd_candidate if lvp_relation >= 50
+on-arrival: lvp_candidate = spd_candidate if lvp_relation >= 50; srpd_candidate = spd_campaign if srpd_formed and lvp_relation >= 50;
 go-to: r1_menu if round = 0; r2_campaigning if round > 0
 max-visits: 1
 
-[? if lvp_candidate = spd_candidate: The <span style="color: #FFCC00;">**LVP**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if lvp_candidate = spd_candidate: The <span style="color: #FFCC00;">**LVP**</span> is easily persuaded to support [+ spd_candidate +][? if srpd_formed and not srpd_support_spd:, in response, the <span style="color: #F4A460;">**SRPD**</span> have announced their support in kind?]! ?]
 [? if lvp_candidate != spd_candidate: Unfortunately, the <span style="color: #FFCC00;">**LVP**</span> is unwilling to support [+ spd_candidate +]. The <span style="color: #000000;">We</span><span style="color: #DD0000;">im</span><span style="color: #FFCC00;">ar</span> Coalition seems to be fracturing. ?]
 
 
 @convince_lvp_spd
 title: Convince the <span style="color: #FFCC00;">**LVP**</span> to support [+ spd_candidate +].
 view-if: (spd_candidate = "Grzesinski" or spd_candidate = "Wels") and lvp_candidate != spd_candidate and lvp_formed
-on-arrival: lvp_candidate = spd_candidate if lvp_relation >= 65
+on-arrival: lvp_candidate = spd_candidate if lvp_relation >= 65; srpd_candidate = spd_campaign if srpd_formed and lvp_relation >= 65;
 go-to: r1_menu if round = 0; r2_campaigning if round > 0
 max-visits: 1
 
-[? if lvp_candidate = spd_candidate: The <span style="color: #FFCC00;">**LVP**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if lvp_candidate = spd_candidate: The <span style="color: #FFCC00;">**LVP**</span> is easily persuaded to support [+ spd_candidate +][? if srpd_formed and not srpd_support_spd:, in response, the <span style="color: #F4A460;">**SRPD**</span> have announced their support in kind?]! ?]
 [? if lvp_candidate != spd_candidate: Unfortunately, the <span style="color: #FFCC00;">**LVP**</span> is unwilling to support [+ spd_candidate +]. ?]
+
+@convince_srpd_spd
+title: Convince the <span style="color: #F4A460;">**SRPD**</span> to support [+ spd_candidate +].
+view-if: srpd_formed and (spd_candidate = "Braun" or spd_candidate = "Schumacher" or spd_candidate = "Juchacz" or is_cultural_candidate) and srpd_candidate != spd_candidate
+on-arrival: srpd_candidate = spd_candidate if (reformist_strength > left_strength or (reformist_strength + neorevisionist_strength > left_strength and not lvp_leave_reichsbanner) or ((reformist_strength + labor_strength > left_strength) and ((ddp_relation >= 50 and not lvp_formed) or (lvp_relation >= 40 and lvp_formed))) or ((reformist_strength + labor_strength + center_strength > left_strength) and ((ddp_relation >= 60 and not lvp_formed) or (lvp_relation >= 50 and lvp_formed))) or ((reformist_strength + labor_strength + neorevisionist_strength > left_strength) and not lvp_leave_reichsbanner and ((ddp_relation >= 50 and not lvp_formed) or (lvp_relation >= 40 and lvp_formed))) or ((reformist_strength + labor_strength + center_strength + neorevisionist_strength > left_strength) and not lvp_leave_reichsbanner and ((ddp_relation >= 60 and not lvp_formed) or (lvp_relation >= 50 and lvp_formed))) or ((ddp_relation >= 70 and not lvp_formed) or (lvp_relation >= 60 and lvp_formed)))
+go-to: r1_menu if round = 0; r2_campaigning if round > 0
+max-visits: 1
+
+[? if srpd_candidate = spd_candidate: The <span style="color: #F4A460;">**SRPD**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if srpd_candidate != spd_candidate: Unfortunately, the <span style="color: #F4A460;">**SRPD**</span> is unwilling to support [+ spd_candidate +]. ?]
+
+@convince_srpd_unity
+title: Convince the <span style="color: #F4A460;">**SRPD**</span> to support [+ spd_candidate +].
+view-if: srpd_formed and (spd_candidate = "Grzesinski" or spd_candidate = "Wels" or spd_candidate = center_candidate_1934) and srpd_candidate != spd_candidate
+on-arrival: srpd_candidate = spd_candidate if (reformist_strength + neorevisionist_strength > left_strength or ((reformist_strength + labor_strength + neorevisionist_strength > left_strength) and ((ddp_relation >= 60 and not lvp_formed) or (lvp_relation >= 50 and lvp_formed))) or ((reformist_strength + labor_strength + center_strength + neorevisionist_strength > left_strength) and ((ddp_relation >= 70 and not lvp_formed) or (lvp_relation >= 60 and lvp_formed))) or ((ddp_relation >= 80 and not lvp_formed) or (lvp_relation >= 70 and lvp_formed)))
+go-to: r1_menu if round = 0; r2_campaigning if round > 0
+max-visits: 1
+
+[? if srpd_candidate = spd_candidate: The <span style="color: #F4A460;">**SRPD**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if srpd_candidate != spd_candidate: Unfortunately, the <span style="color: #F4A460;">**SRPD**</span> is unwilling to support [+ spd_candidate +]. ?]
+
+@convince_sapd_spd
+title: Convince the <span style="color: #9B2233;">**SAPD**</span> to support [+ spd_candidate +].
+view-if: sapd_formed and (spd_candidate = "Grzesinski" or spd_candidate = "Wels") and sapd_candidate != spd_candidate
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and kpd_candidate != spd_candidate)) and kpd_relation >= 50
+unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back [+ spd_candidate +] alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 40: Our relations are not good enough. ?]
+max-visits: 1
+
+We reach out to the <span style="color: #9B2233;">SAPD</span> and ask them to back [+ spd_candidate +] in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. The <span style="color: #9B2233;">SAPD</span> is hesitant[? if kpd_leader != "Thälmann":. ?][? if kpd_leader == "Thälmann":, though with <span style="color: #700000;">Ernst Thälmann</span>'s calls for 'people's revolution' and his adoption of the <span style='color: #7A3C00;'>national-populist</span> strategy, convincing them should not be very hard. ?]
+
+- @sapd_resources: Front the resoures for a joint campaign.
+- @sapd_thalmann: Hold negotiations over dinner.
+- @r1_menu: Forget about the <span style="color: #9B2233;">SAPD</span>.
+- @r2_campaigning: Forget about the <span style="color: #9B2233;">SAPD</span>.
+
+@sapd_resources
+view-if: kpd_leader != "Thälmann"
+choose-if: resources >= 2
+subtitle: -2 resources
+unavailable-subtitle: Not enough resources (need 2).
+on-arrival: resources -= 2; sapd_candidate = spd_candidate; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1;
+go-to: r1_menu if round = 0; r2_campaigning if round > 0
+
+Following the agreement for joint-campaigns, the <span style="color: #9B2233;">SAPD</span> now endorses [+ spd_candidate +] in the presidential election.
+
+@sapd_thalmann
+view-if: kpd_leader == "Thälmann"
+choose-if: resources >= 1
+subtitle: -1 resources
+unavailable-subtitle: Not enough resources (need 1).
+on-arrival: sapd_candidate = spd_candidate; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1; kpd_relation -= 5; workers_sapd += 4*(1-dissent); new_middle_sapd += 4*(1-disent); unemployed_sapd += 2*(1-dissent); workers_kpd -= 4*(1-dissent); new_middle_kpd -= 4*(1-dissent); unemployed_kpd -= 2*(1-dissent);
+go-to: r1_menu if round = 0; r2_campaigning if round > 0
+
+The <span style="color: #9B2233;">SAPD</span> now endorses [+ spd_candidate +] in the presidential election, and has immediately started to promote itself as the true <span style="color: #c00000;">communist</span> party, ridiculing the <span style="color: #700000;">KPD</span> for their hypocrisy, accusing them of <span style="color: #700000;">social</span> <span style="color: #7A3C00;">fascism</span>.
 
 @convince_kpd_spd
 title: Convince the <span style="color: #700000;">**KPD**</span> to support [+ spd_candidate +].

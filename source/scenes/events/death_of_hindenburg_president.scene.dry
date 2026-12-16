@@ -3,6 +3,7 @@ subtitle: The President has died...
 new-page: true
 view-if: year = 1934 and month >= 8 and president = "Hindenburg" and not dnef_formed
 on-arrival: {!
+Q.convince_kpd_seen = 0;
 Q.round = 0;
 Q.hindenburg_dead = 1;
 
@@ -326,6 +327,7 @@ view-if: round = 0
 - @convince_lvp_spd
 - @convince_dvp_unity
 - @convince_kpd_spd
+- @convince_sapd_spd
 - @round_1: Let the voting begin.
 
 
@@ -469,7 +471,7 @@ on-arrival: lvp_candidate = spd_candidate if ((lvp_relation >= 65) or ((lvp_rela
 go-to: r1_menu if round = 0; r2_campaigning if round > 0
 max-visits: 1
 
-[? if lvp_candidate = spd_candidate: The <span style="color: #FFCC00;">**LVP**</span> is easily persuaded to support [+ spd_candidate +]! ?]
+[? if lvp_candidate = spd_candidate: The <span style="color: #FFCC00;">**LVP**</span> is easily persuaded to support [+ spd_candidate +][? if srpd_formed and not srpd_support_spd:, in response, the <span style="color: #F4A460;">**SRPD**</span> have announced their support in kind?]!?]
 [? if lvp_candidate != spd_candidate: Unfortunately, the <span style="color: #FFCC00;">**LVP**</span> is unwilling to support [+ spd_candidate +]. ?]
 
 @convince_kpd_spd
@@ -486,12 +488,46 @@ The <span style="color: #700000;">**KPD**</span> is supporting their own candida
 - @r1_menu: Forget about the <span style="color: #700000;">**KPD**</span>.
 - @r2_campaigning: Forget about the <span style="color: #700000;">**KPD**</span>.
 
+@convince_sapd_spd
+title: Convince the <span style="color: #9B233;">**SAPD**</span> to support [+ spd_candidate +].
+view-if: sapd_formed
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and kpd_candidate != spd_candidate)) and kpd_relation >= 50
+unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back [+ spd_candidate +] alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 40: Our relations are not good enough. ?]
+max-visits: 1
+
+We reach out to the <span style="color: #9B2233;">SAPD</span> and ask them to back [+ spd_candidate +] in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. The <span style="color: #9B2233;">SAPD</span> is hesitant[? if kpd_leader != "Thälmann":. ?][? if kpd_leader == "Thälmann":, though with <span style="color: #700000;">Ernst Thälmann</span>'s calls for 'people's revolution' and his adoption of the <span style='color: #7A3C00;'>national-populist</span> strategy, convincing them should not be very hard. ?]
+
+- @sapd_resources: Front the resoures for a joint campaign.
+- @sapd_thalmann: Hold negotiations over dinner.
+- @r1_menu: Forget about the <span style="color: #9B2233;">SAPD</span>.
+- @r2_campaigning: Forget about the <span style="color: #9B2233;">SAPD</span>.
+
+@sapd_resources
+view-if: kpd_leader != "Thälmann"
+choose-if: resources >= 2
+subtitle: -2 resources
+unavailable-subtitle: Not enough resources (need 2).
+on-arrival: resources -= 2; sapd_candidate = spd_candidate; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1;
+go-to: r1_menu if round = 0; r2_campaigning if round > 0
+
+Following the agreement for joint-campaigns, the <span style="color: #9B2233;">SAPD</span> now endorses [+ spd_candidate +] in the presidential election.
+
+@sapd_thalmann
+view-if: kpd_leader == "Thälmann"
+choose-if: resources >= 1
+subtitle: -1 resources
+unavailable-subtitle: Not enough resources (need 1).
+on-arrival: sapd_candidate = spd_candidate; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1; kpd_relation -= 5; workers_sapd += 4*(1-dissent); new_middle_sapd += 4*(1-disent); unemployed_sapd += 2*(1-dissent); workers_kpd -= 4*(1-dissent); new_middle_kpd -= 4*(1-dissent); unemployed_kpd -= 2*(1-dissent);
+go-to: r1_menu if round = 0; r2_campaigning if round > 0
+
+The <span style="color: #9B2233;">SAPD</span> now endorses [+ spd_candidate +] in the presidential election, and has immediately started to promote itself as the true <span style="color: #c00000;">communist</span> party, ridiculing the <span style="color: #700000;">KPD</span> for their hypocrisy, accusing them of <span style="color: #700000;">social</span> <span style="color: #7A3C00;">fascism</span>.
+
 @kpd_resources
 view-if: kpd_relation >= 50 and not historical_mode
 choose-if: resources >= 3
 subtitle: -3 resources
 unavailable-subtitle: Not enough resources (need 3).
-on-arrival: resources -= 3; kpd_candidate = spd_candidate; sapd_candidate = spd_candidate;
+on-arrival: resources -= 3; kpd_candidate = spd_candidate; sapd_candidate = spd_candidate; convince_kpd_seen = 1;
 go-to: r1_menu if round = 0; r2_campaigning if round > 0
 
 The <span style="color: #700000;">**KPD**</span> now endorses [+ spd_candidate +] in the presidential election! We ask them to keep their support low-key, so as to not alienate the bourgeois voters.
@@ -896,6 +932,7 @@ view-if: round = 1
 - @convince_lvp_unity
 - @convince_lvp_spd
 - @convince_dvp_unity
+- @convince_sapd_spd
 - @convince_kpd_spd
 - @r2_vote: Let the voting begin.
 
