@@ -77,7 +77,7 @@ go-to: candidate_selection
 
 [? if (spd_support_reactionary_1 or (spd_support_reactionary and hindenburg_run)) and reactionary_candidate_1932: - <span style="color: #c00000;">**SPD**</span> ?]
 
-[? if (spd_support_reactionary_1 or (spd_support_reactionary and hindenburg_run) or ((ddp_choice == reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
+[? if srpd_formed and (spd_support_reactionary_1 or (spd_support_reactionary and hindenburg_run) or ((ddp_choice == reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
 
 [? if z_support_spd != 1 and (z_choice == reactionary_candidate_1932 or hindenburg_run) and reactionary_candidate_1932: - [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] ?]
 
@@ -99,7 +99,7 @@ go-to: candidate_selection
 
 [? if spd_support_reactionary_2 and reactionary_candidate_1932: - <span style="color: #c00000;">**SPD**</span> ?]
 
-[? if (spd_support_reactionary_2 or ((ddp_choice == secondary_reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == secondary_reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
+[? if srpd_formed and (spd_support_reactionary_2 or ((ddp_choice == secondary_reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == secondary_reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
 
 [? if z_support_spd != 1 and (z_choice == secondary_reactionary_candidate_1932 or hindenburg_run) and secondary_reactionary_candidate_1932: - [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] ?]
 
