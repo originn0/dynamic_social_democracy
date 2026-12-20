@@ -600,7 +600,11 @@ if (Q.lvp_formed) {
 if (Q.lvp_formed) {
     Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.lvp_r_prussia + Q.z_r_prussia + Q.other_r_prussia).toFixed(1));
 } else {
-    Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.ddp_r_prussia + Q.z_r_prussia + Q.dvp_r_prussia + Q.other_r_prussia).toFixed(1));
+    if (Q.dvp_exist) {
+        Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.ddp_r_prussia + Q.z_r_prussia + Q.dvp_r_prussia + Q.other_r_prussia).toFixed(1));
+    } else {
+        Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.ddp_r_prussia + Q.z_r_prussia + Q.other_r_prussia).toFixed(1));
+    }
 }
 
 if (Q.kvp_formed && Q.lvp_formed) {
@@ -1191,8 +1195,8 @@ We have formed a minority coalition with the <span style="color: #c00000;">**SPD
 @srpd_unity_coalition_prussia
 title: The [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] has convinced the <span style="color: #F4A460;">SRPD</span> to form a government with the minor bourgeois parties.
 view-if: srpd_formed and srpd_neo_weimar_coalition_prussia >= 50
-subtitle: <span style="color: #F4A460;">**SRPD**</span> + <span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span> + [? if not lvp_formed: <span style="color: #D3C24D;">**[+ ddp_name +]**</span> + <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + **Others** ([+ srpd_neo_weimar_coalition_prussia +]%)
-unavailable-subtitle: <span style="color: #F4A460;">SRPD</span> + <span style="color: #000000;">[+ z_party_name +]</span> + <span style="color: #A2D8E0;">BVP</span> + [? if not lvp_formed: <span style="color: #D3C24D;">[+ ddp_name +]</span> + <span style="color: #C0A054;">DVP</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + **Others** ([+ srpd_neo_weimar_coalition_prussia +]%) [? if srpd_weimar_coalition_prussia > 50: The <span style="color: #F4A460;">SRPD</span> would prefer to form a <span style="color: #000000;">We</span><span style="color: #F4A460;">im</span><span style="color: #FFCC00;">ar</span> Coalition.?] [? if srpd_grand_coalition_prussia > 50: The <span style="color: #F4A460;">SRPD</span> would prefer to form a Grand Coalition.?]
+subtitle: <span style="color: #F4A460;">**SRPD**</span> + <span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span> + [? if not lvp_formed: <span style="color: #D3C24D;">**[+ ddp_name +]**</span>[? if dvp_exist: + <span style="color: #C0A054;">**DVP**</span>?]?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + **Others** ([+ srpd_neo_weimar_coalition_prussia +]%)
+unavailable-subtitle: <span style="color: #F4A460;">SRPD</span> + <span style="color: #000000;">[+ z_party_name +]</span> + <span style="color: #A2D8E0;">BVP</span> + [? if not lvp_formed: <span style="color: #D3C24D;">[+ ddp_name +]</span>[? if dvp_exist: + <span style="color: #C0A054;">DVP</span>?]?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] + **Others** ([+ srpd_neo_weimar_coalition_prussia +]%) [? if srpd_weimar_coalition_prussia > 50: The <span style="color: #F4A460;">SRPD</span> would prefer to form a <span style="color: #000000;">We</span><span style="color: #F4A460;">im</span><span style="color: #FFCC00;">ar</span> Coalition.?] [? if srpd_grand_coalition_prussia > 50: The <span style="color: #F4A460;">SRPD</span> would prefer to form a Grand Coalition.?]
 choose-if: srpd_grand_coalition_prussia < 50 and srpd_weimar_coalition < 50
 on-arrival: in_srpd_unity_coalition_prussia = 1; prussia_leader = "Stegerwald" if z_leader != "Stegerwald"; prussia_leader = "Brüning" if z_leader == "Stegerwald";
 

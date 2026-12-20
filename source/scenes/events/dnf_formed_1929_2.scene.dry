@@ -289,7 +289,11 @@ if (Q.lvp_formed) {
 if (Q.lvp_formed) {
     Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.lvp_r_prussia + Q.z_r_prussia + Q.other_r_prussia).toFixed(1));
 } else {
-    Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.ddp_r_prussia + Q.z_r_prussia + Q.dvp_r_prussia + Q.other_r_prussia).toFixed(1));
+    if (Q.dvp_exist) {
+        Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.ddp_r_prussia + Q.z_r_prussia + Q.dvp_r_prussia + Q.other_r_prussia).toFixed(1));
+    } else {
+        Q.srpd_neo_weimar_coalition_prussia = parseFloat((Q.srpd_r_prussia + Q.ddp_r_prussia + Q.z_r_prussia + Q.other_r_prussia).toFixed(1));
+    }
 }
 
 if (Q.kvp_formed && Q.lvp_formed) {
