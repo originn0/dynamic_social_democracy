@@ -1135,7 +1135,7 @@ Unfortunately, we fail to turn them away from [? if not hindenburg_run: [+ z_cho
 
 @round2_convince_sapd
 view-if: sapd_formed and kpd_support_spd == 0 and sapd_support_spd == 0 and not eckener_campaign
-choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and not kpd_support_spd)) and kpd_relation >= 50
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and not kpd_support_spd)) and kpd_relation >= 50 and spd_campaign > 0 and sapd_support_spd == 0 and not eckener_campaign
 unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back Braun alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 50: Our relations are not good enough. ?]
 max-visits: 1
 

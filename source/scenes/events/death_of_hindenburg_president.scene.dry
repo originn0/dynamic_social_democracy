@@ -492,7 +492,7 @@ The <span style="color: #700000;">**KPD**</span> is supporting their own candida
 @convince_sapd_spd
 title: Convince the <span style="color: #9B233;">**SAPD**</span> to support [+ spd_candidate +].
 view-if: sapd_formed
-choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and kpd_candidate != spd_candidate)) and kpd_relation >= 50
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and kpd_candidate != spd_candidate)) and kpd_relation >= 50 and (spd_candidate = "Braun" or spd_candidate = "Schumacher" or spd_candidate = "Juchacz" or is_cultural_candidate)
 unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back [+ spd_candidate +] alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 50: Our relations are not good enough. ?]
 max-visits: 1
 
