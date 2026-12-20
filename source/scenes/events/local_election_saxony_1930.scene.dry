@@ -262,6 +262,8 @@ if (Q.year > 1932 || ( Q.year == 1932 && Q.month >= 7)) {
     let aspd_srpd_share = (Q.nationalism/100.0);
     let spd_srpd_share = 1-aspd_srpd_share;
 
+
+    if (aspd_share < 0) aspd_share = 0;
     if (Q.reformists_resign) aspd_share += 0.03;
     if (Q.unions_independent) aspd_share += 0.06;
 
