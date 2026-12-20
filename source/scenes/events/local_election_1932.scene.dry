@@ -967,7 +967,7 @@ Q.wurttemberg_seen = 1;
 
 var wurttemberg_adjustment_factors = {
     spd: 0.8,
-    sapd: 0.0,
+    sapd: 0.7,
     srpd: 1.0,
     kpd: 0.7,
     ddp: 3.0,
@@ -1098,19 +1098,19 @@ if (Q.sapd_formed) {
         let sapd_republic = Q.pro_republic;
 
         if (Q.rural_conscious) {
-            kpo_socialism *= 1.75;
-            sapd_republic *= 1.25;
+            kpo_socialism *= 1.5;
+            sapd_republic *= 0.5;
         } else {
-            kpo_socialism *= 1.25;
-            sapd_republic *= 1.75;
+            kpo_socialism *= 0.5;
+            sapd_republic *= 1.5;
         }
 
         if (kpo_socialism > 100) {
             kpo_socialism = 100;
         } 
 
-        let kpo_share = ((kpo_socialism - sapd_republic) / 350) + ((Q.kpd_relation - 50) / 100);
-        let sapd_share = ((sapd_republic - kpo_socialism) / 350) + ((50 - Q.kpd_relation) / 100);
+        let kpo_share = ((kpo_socialism - sapd_republic) / 300) + ((Q.kpd_relation - 50) / 100);
+        let sapd_share = ((sapd_republic - kpo_socialism) / 300) + ((50 - Q.kpd_relation) / 100);
 
         if (kpo_share >= 0.0) {
             Q.kpo_wurttemberg_elections_vote += kpo_share * Q.sapd_wurttemberg_elections_vote;
@@ -1132,19 +1132,19 @@ if (Q.sapd_formed) {
         let sapd_republic = Q.pro_republic;
 
         if (Q.rural_conscious) {
-            kpd_socialism *= 1.75;
-            sapd_republic *= 1.25;
+            kpd_socialism *= 1.5;
+            sapd_republic *= 10.5;
         } else {
-            kpd_socialism *= 1.25;
-            sapd_republic *= 1.75;
+            kpd_socialism *= 0.5;
+            sapd_republic *= 1.5;
         }
 
         if (kpd_socialism > 100) {
             kpd_socialism = 100;
         } 
 
-        let kpd_share = ((kpd_socialism - sapd_republic) / 350) + ((Q.kpd_relation - 50) / 100);
-        let sapd_share = ((sapd_republic - kpd_socialism) / 350) + ((50 - Q.kpd_relation) / 100);
+        let kpd_share = ((kpd_socialism - sapd_republic) / 300) + ((Q.kpd_relation - 50) / 100);
+        let sapd_share = ((sapd_republic - kpd_socialism) / 300) + ((50 - Q.kpd_relation) / 100);
 
         if (kpd_share >= 0.0) {
             Q.kpd_wurttemberg_elections_vote += kpd_share * Q.sapd_wurttemberg_elections_vote;
@@ -1159,14 +1159,14 @@ if (Q.sapd_formed) {
         let sapd_republic = Q.pro_republic;
 
         if (Q.rural_conscious) {
-            sapd_republic *= 1.75;
+            sapd_republic *= 1.5;
         }
 
-        let kpo_share = ((sapd_republic / 350) + (Q.kpd_relation / 100)) / 100;
+        let kpo_share = ((sapd_republic / 300) + (Q.kpd_relation / 100)) / 100;
         Q.kpo_wurttemberg_elections_vote += kpo_share * Q.kpd_wurttemberg_elections_vote;
         Q.kpd_wurttemberg_elections_vote -= kpo_share * Q.kpd_wurttemberg_elections_vote;
 
-        if (Q.kpo_wurttemberg_elections_vote >= 1.4) {
+        if (Q.kpo_wurttemberg_elections_vote >= 3.3) {
             Q.kpo_r_wurttemberg = Q.kpd_r_wurttemberg*kpd_right_wurttemberg;
             Q.kpo_r_wurttemberg += kpo_share*Q.kpd_r_wurttemberg
             Q.kpd_r_wurttemberg -= Q.kpo_r_wurttemberg;
