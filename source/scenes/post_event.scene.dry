@@ -4861,7 +4861,10 @@ if (Q.cvp_formed && Q.nsdap_votes >= 20) {
     Q.old_middle_nsdap -= 5/12;
     Q.rural_nsdap -= 3/12;
 }
-
+if (Q.new_middle_nsdap_normalized > 0) {
+    Q.new_middle_nsdap -= confronting_antisemitism/12
+    Q.new_middle_ddp += confronting_antisemitism/12
+}
 if (!Q.dvp_exist) {
     if (Q.foreign_minister_party == "DVP") { 
         Q.foreign_minister_party = "Z";
