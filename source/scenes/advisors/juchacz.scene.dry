@@ -12,7 +12,7 @@ Juchacz is the founder of the Worker's Welfare, our mutual aid organization; her
 - @emergency_fundraising
 - @welfare
 - @organizing_women
-- @bdf
+- @org_women_
 - @root: Return to main
 
 @emergency_fundraising
@@ -28,13 +28,11 @@ on-arrival: advisor_action_timer = 6; emergency_used += 1; resources += 2; worke
 We have gained +2 resources.
 
 @welfare
-title: Support Workers' Welfare, our mutual aid organization.
-subtitle: -1 resources
-choose-if: resources > 0 and advisor_action_timer = 0
-unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if resources < 0: Not enough resources. ?]
-on-arrival: resources -= 1; workers_aid += 1; unemployed_spd += 5*(1 - dissent); workers_spd += 3*(1-dissent); workers_spd += 2*(1-dissent) if black_thursday_seen; advisor_action_timer = 6;
-
-We have increased funding to Workers' Welfare. [? if black_thursday_seen > 0 : In an age of economic crisis, this will be helpful for improving our standing among the unemployed. ?]
+title: Manage Workers' Welfare, our mutual aid organization.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: last_advisor_action = 1; advisor_action_timer = 6; org_welfare_timer -= 6;
+go-to: org_welfare
 
 @organizing_women
 title: Organizing women
@@ -47,11 +45,11 @@ Juchacz's strategies for organizing women are aimed at working-class housewives,
 
 [? if ((spd_r < 50) and not bdf_cooperation) : Unfortunately, women still disproportionately support the bourgeois parties. ?]
 
-@bdf
-title: Feminism beyond suffrage?
-subtitle: Can we bring liberal and leftist women's rights organizations together?
-view-if: womens_work >= 3 and family_law >= 2 and bdf_cooperation = 0
-choose-if: (womens_rights >= 8 or abortion_rights) and nationalism <= 40 and advisor_action_timer = 0
-unavailable-subtitle: [? if nationalism > 40: The environment is too polarized: we must push against <span style="color: #3E88B3;">nationalist</span> propaganda. ?][? if womens_rights <= 7 or abortion_rights = 0: More work needs to be done. ?][? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
-on-arrival: advisor_action_timer = 6; last_advisor_action = 1
-go-to: bdf_cooperation
+@org_women_
+title: Frauenbüro
+subtitle: Direct our women's organization.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer == 0
+on-arrival: advisor_action_timer = 6; org_socfem_timer -= 6; last_advisor_action = 1
+go-to: org_socfem
+

@@ -13,6 +13,7 @@ Pfülf is a former teacher from <span style="color: #00CCFF;">Bavaria</span> who
 - @build_peoples_party
 - @campaigning_peoples_party
 - @womens_rights_
+- @bdf
 - @root: Return to main
 
 @support_peoples_party
@@ -43,7 +44,6 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 on-arrival: advisor_action_timer = 6;
 go-to: peoples_party_campaigning
 
-
 @womens_rights_
 title: Women's rights
 subtitle: Enact policy with regards to women's rights.
@@ -51,3 +51,12 @@ choose-if: advisor_action_timer = 0 and spd_in_government and not cvp_women_acce
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if not spd_in_government : The <span style="color: #c00000;">SPD</span> is not currently in government. ?] [? if cvp_women_accepted : Our coalition agreement stipulates against action toward Women's rights. ?]
 on-arrival: advisor_action_timer = 6; womens_rights_timer -= 10; last_advisor_action = 1
 go-to: womens_rights
+
+@bdf
+title: Feminism beyond suffrage?
+subtitle: Can we bring liberal and leftist women's rights organizations together?
+view-if: womens_work >= 3 and family_law >= 2 and bdf_cooperation = 0
+choose-if: (bdf_front or abortion_rights) and nationalism <= 40 and advisor_action_timer = 0
+unavailable-subtitle: [? if nationalism > 40: The environment is too polarized: we must push against <span style="color: #3E88B3;">nationalist</span> propaganda. ?][? if (bdf_front == 0 and abortion_rights == 0): More work needs to be done. ?][? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; last_advisor_action = 1
+go-to: bdf_cooperation
