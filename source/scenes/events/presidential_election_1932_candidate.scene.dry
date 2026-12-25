@@ -2,6 +2,7 @@ title: Presidential Election Candidates
 subtitle: Should we field our own candidate?
 new-page: true
 on-arrival: {!
+Q.convince_kpd_seen = 0;
 Q.presidential_election_campaigning_seen = 1;
 if (!Q.hitler_deported && Q.hitler_citizen) {
     Q.nsdap_candidate_1932 = "Hitler";
@@ -50,7 +51,7 @@ go-to: candidate_selection
 
 With the 1932 German Presidential election coming up next month, we need to decide whether to run a candidate of our own or support one from another party. [? if hindenburg_run: Many are calling for us to support the incumbent Hindenburg, despite his <span style="color: #808080;">reactionary</span> tendencies. Contrary to fears, he hasn’t used his office to destroy the republic yet, so supporting him would hopefully prevent the <span style="color: #7A3C00;">Nazis</span>, who actually support destroying the republic, from winning. ?][? if not hindenburg_run: With Hindenburg's withdrawal, the German Right is in disarray, struggling to find a candidate who can attract support from the moderate right and middle, while also embodying the unifying character of Hindenburg. It’s likely that the candidate they put forward will have a military or industrial background and will be distanced from the partisan bickering of politics. ?]
 
-On the other hand, many in our party are calling for [+ spd_candidate_1932_disp +] to run again, but he is reluctant. [? if kpd_relation >= 50 : Another strange possibility is an united front with the <span style="color: #700000;">Communists</span>, either to support their candidate or our own candidate. ?][? if sapd_formed: The <span style="color: #9B2233;">**SAPD**</span>, our former leftists, are likely to share an endorsement with the <span style="color: #700000;">Communists</span>. ?]
+On the other hand, many in our party are calling for [+ spd_candidate_1932_disp +] to run again, but he is reluctant. [? if kpd_relation >= 50 : Another strange possibility is an united front with the <span style="color: #700000;">Communists</span>, either to support their candidate or our own candidate. ?][? if sapd_formed: The <span style="color: #9B2233;">**SAPD**</span>, our former leftists, are likely to share an endorsement with the <span style="color: #700000;">Communists</span>. ?][? if kpd_relation >= 40: However, the Center-Marxists have called for their party to support a <span style="color: #c00000;">SPD</span> candidate, should one run. ?]
 
 Anyhow, let's see who will be the candidates on <span class="tooltip-text" title="good game">the campaign trail</span>.
 
@@ -568,7 +569,7 @@ go-to: endorsements_braun if braun_campaign; endorsements_eckener if eckener_cam
 
 [? if spd_campaign: - <span style="color: #c00000;">**SPD**</span> ?]
 
-[? if kpd_support_spd == 1 and sapd_formed and spd_campaign: - <span style="color: #9B2233;">**SAPD**</span> ?]
+[? if (kpd_support_spd == 1 or sapd_support_spd == 1) and sapd_formed and spd_campaign: - <span style="color: #9B2233;">**SAPD**</span> ?]
 
 [? if ((ddp_support_spd and not lvp_formed) or (lvp_support_spd and lvp_formed) or srpd_support_spd) and srpd_formed and spd_campaign: - <span style="color: #F4A460;">**SRPD**</span> ?]
 
@@ -588,7 +589,7 @@ go-to: endorsements_braun if braun_campaign; endorsements_eckener if eckener_cam
 
 [? if (spd_support_reactionary_1 or (spd_support_reactionary and hindenburg_run)) and reactionary_candidate_1932: - <span style="color: #c00000;">**SPD**</span> ?]
 
-[? if (spd_support_reactionary_1 or (spd_support_reactionary and hindenburg_run) or ((ddp_choice == reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
+[? if srpd_formed and (spd_support_reactionary_1 or (spd_support_reactionary and hindenburg_run) or ((ddp_choice == reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
 
 [? if z_support_spd != 1 and (z_choice == reactionary_candidate_1932 or hindenburg_run) and reactionary_candidate_1932: - [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] ?]
 
@@ -610,7 +611,7 @@ go-to: endorsements_braun if braun_campaign; endorsements_eckener if eckener_cam
 
 [? if spd_support_reactionary_2 and reactionary_candidate_1932: - <span style="color: #c00000;">**SPD**</span> ?]
 
-[? if (spd_support_reactionary_2 or ((ddp_choice == secondary_reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == secondary_reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
+[? if srpd_formed and (spd_support_reactionary_2 or ((ddp_choice == secondary_reactionary_candidate_1932 and not lvp_formed) or (lvp_choice == secondary_reactionary_candidate_1932 and lvp_formed) and not srpd_support_spd)) and reactionary_candidate_1932: - <span style="color: #F4A460;">**SRPD**</span> ?]
 
 [? if z_support_spd != 1 and (z_choice == secondary_reactionary_candidate_1932 or hindenburg_run) and secondary_reactionary_candidate_1932: - [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] ?]
 
@@ -636,7 +637,7 @@ go-to: endorsements_braun if braun_campaign; endorsements_eckener if eckener_cam
 
 [? if kpd_support_spd == 0 and communist_candidate_1932: - <span style="color: #700000;">**KPD**</span> ?]
 
-[? if kpd_support_spd == 0 and communist_candidate_1932 and sapd_formed: - <span style="color: #9B2233;">**SAPD**</span> ?]
+[? if kpd_support_spd == 0 and sapd_support_spd == 0 and communist_candidate_1932 and sapd_formed: - <span style="color: #9B2233;">**SAPD**</span> ?]
 
 [? if spd_support_thalmann == 1: - <span style="color: #c00000;">**SPD**</span> ?]
 
@@ -890,6 +891,7 @@ We can't win this election alone, we need support from other parties. [? if spd_
 
 - @convince_z: Convince the [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] to back <span style="color: #c00000;">Braun</span>[? if center_reactionary_candidate_1932:&nbsp;and withdraw support from [+ center_reactionary_candidate_1932_name +]?].
 - @convince_kpd: Convince the <span style="color: #700000;">**Communists**</span> to back <span style="color: #c00000;">Braun</span>.
+- @convince_sapd: Convince the <span style="color: #9B2233;">**SAPD**</span> to back <span style="color: #c00000;">Braun</span>.
 - @convince_srpd: Convince the <span style="color: #F4A460;">**SRPD**</span> to back <span style="color: #c00000;">Braun</span>[? if liberal_reactionary_candidate_1932:&nbsp;and withdraw support from [+ liberal_reactionary_candidate_1932_name +]?].
 - @convince_ddp: Convince the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> to back <span style="color: #c00000;">Braun</span>[? if liberal_reactionary_candidate_1932:&nbsp;and withdraw support from [+ liberal_reactionary_candidate_1932_name +]?].
 - @convince_lvp: Convince the <span style="color: #FFCC00;">**LVP**</span> to back <span style="color: #c00000;">Braun</span>[? if liberal_reactionary_candidate_1932:&nbsp;and withdraw support from [+ liberal_reactionary_candidate_1932_name +]?].
@@ -1125,8 +1127,41 @@ go-to: endorsements_braun
 
 Unfortunately, we fail to turn the [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] away from [? if not hindenburg_run: [+ z_choice +]?][? if hindenburg_run: Hindenburg?]. 
 
+@convince_sapd
+view-if: sapd_formed
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and not kpd_support_spd)) and kpd_relation >= 50
+unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back Braun alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 50: Our relations are not good enough. ?]
+max-visits: 1
+
+We reach out to the <span style="color: #9B2233;">SAPD</span> and ask them to back Braun in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. The <span style="color: #9B2233;">SAPD</span> is hesitant[? if kpd_leader != "Thälmann":. ?][? if kpd_leader == "Thälmann":, though with <span style="color: #700000;">Ernst Thälmann</span>'s calls for 'people's revolution' and his adoption of the <span style='color: #7A3C00;'>national-populist</span> strategy, convincing them should not be very hard. ?]
+
+- @sapd_resources: Front the resoures for a joint campaign.
+- @sapd_thalmann: Hold negotiations over dinner.
+- @endorsements_braun: Forget about the <span style="color: #9B2233;">SAPD</span>.
+
+@sapd_resources
+view-if: kpd_leader != "Thälmann"
+choose-if: resources >= 2
+subtitle: -2 resources
+unavailable-subtitle: Not enough resources (need 2).
+on-arrival: resources -= 2; sapd_support_spd = 1; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1;
+go-to: endorsements_braun
+
+Following the agreement for joint-campaigns, the <span style="color: #9B2233;">SAPD</span> now endorses Braun in the presidential election.
+
+@sapd_thalmann
+view-if: kpd_leader == "Thälmann"
+choose-if: resources >= 1
+subtitle: -1 resources
+unavailable-subtitle: Not enough resources (need 1).
+on-arrival: sapd_support_spd = 1; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1; kpd_relation -= 5; workers_sapd += 4*(1-dissent); new_middle_sapd += 4*(1-disent); unemployed_sapd += 2*(1-dissent); workers_kpd -= 4*(1-dissent); new_middle_kpd -= 4*(1-dissent); unemployed_kpd -= 2*(1-dissent);
+go-to: endorsements_braun
+
+The <span style="color: #9B2233;">SAPD</span> now endorses Braun in the presidential election, and has immediately started to promote itself as the true <span style="color: #c00000;">communist</span> party, ridiculing the <span style="color: #700000;">KPD</span> for their hypocrisy, accusing them of <span style="color: #700000;">social</span> <span style="color: #7A3C00;">fascism</span>.
+
 @convince_kpd
 choose-if: spd_votes >= kpd_votes
+on-arrival: convince_kpd_seen = 1
 unavailable-subtitle: The <span style="color: #700000;">KPD</span> knows that they are more popular than us; they do not see a reason to support our candidate.
 max-visits: 1
 
@@ -1159,13 +1194,49 @@ The <span style="color: #700000;">**KPD**</span> now endorses Braun in the presi
 We can't win this election alone, we need support from other parties. [? if spd_votes >= 50: Nevermind. We actually can win this election alone. ?]
 
 - @convince_kpd_rosenfeld: Convince the <span style="color: #700000;">**Communists**</span> to back <span style="color: #c00000;">Rosenfeld</span>.
+- @convince_sapd_rosenfeld: Convince the <span style="color: #9B2233;">**SAPD**</span> to back <span style="color: #c00000;">Rosenfeld</span>.
 - @convince_srpd_rosenfeld: Convince the <span style="color: #F4A460;">SRPD</span> to back <span style="color: #c00000;">Rosenfeld</span>[? if liberal_reactionary_candidate_1932:&nbsp;and withdraw support from [+ liberal_reactionary_candidate_1932_name +]?].
 - @convince_z_rosenfeld: Convince the [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] to back <span style="color: #c00000;">Rosenfeld</span>[? if center_reactionary_candidate_1932:&nbsp;and withdraw support from [+ center_reactionary_candidate_1932_name +]?].
 - @view_candidates: View party endorsements.
 - @hope: We have concluded negotiations with other parties.
 
+@convince_sapd_rosenfeld
+view-if: sapd_formed
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and not kpd_support_spd)) and kpd_relation >= 40
+unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back Rosenfeld alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 40: Our relations are not good enough. ?]
+max-visits: 1
+
+We reach out to the <span style="color: #9B2233;">SAPD</span> and ask them to back Rosenfeld in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. The <span style="color: #9B2233;">SAPD</span> is hesitant[? if kpd_leader != "Thälmann":. ?][? if kpd_leader == "Thälmann":, though with <span style="color: #700000;">Ernst Thälmann</span>'s calls for 'people's revolution' and his adoption of the <span style='color: #7A3C00;'>national-populist</span> strategy, convincing them should not be very hard. ?]
+
+- @sapd_resources_rosenfeld: Front the resoures for a joint campaign.
+- @sapd_thalmann_rosenfeld: Hold negotiations over dinner.
+- @endorsements_rosenfeld: Forget about the <span style="color: #9B2233;">SAPD</span>.
+
+
+@sapd_resources_rosenfeld
+view-if: kpd_leader != "Thälmann"
+choose-if: resources >= 2
+subtitle: -2 resources
+unavailable-subtitle: Not enough resources (need 2).
+on-arrival: resources -= 2; sapd_support_spd = 1; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1;
+go-to: endorsements_braun
+
+Following the agreement for joint-campaigns, the <span style="color: #9B2233;">SAPD</span> now endorses Rosenfeld in the presidential election.
+
+@sapd_thalmann_rosenfeld
+view-if: kpd_leader == "Thälmann"
+choose-if: resources >= 1
+subtitle: -1 resources
+unavailable-subtitle: Not enough resources (need 1).
+on-arrival: sapd_support_spd = 1; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1; kpd_relation -= 5; workers_sapd += 4*(1-dissent); new_middle_sapd += 4*(1-disent); unemployed_sapd += 2*(1-dissent); workers_kpd -= 4*(1-dissent); new_middle_kpd -= 4*(1-dissent); unemployed_kpd -= 2*(1-dissent);
+go-to: endorsements_braun
+
+The <span style="color: #9B2233;">SAPD</span> now endorses Rosenfeld in the presidential election, and has immediately started to promote itself as the true <span style="color: #c00000;">communist</span> party, ridiculing the <span style="color: #700000;">KPD</span> for their hypocrisy, accusing them of <span style="color: #700000;">social</span> <span style="color: #7A3C00;">fascism</span>.
+
+
 @convince_kpd_rosenfeld
 choose-if: spd_votes >= kpd_votes
+on-arrival: convince_kpd_seen = 1
 unavailable-subtitle: The <span style="color: #700000;">KPD</span> knows that they are more popular than us; they do not see a reason to support our candidate.
 max-visits: 1
 
@@ -1205,7 +1276,7 @@ go-to: endorsements_rosenfeld
 It's a long shot, but some in our party believed we could convince the <span style="color: #000000;">Center Party</span> to back Rosenfeld. As expected, this effort failed—their leadership declared uncompromising opposition to cooperating with the <span style="color: #700000;">**Communists**</span> to elect a candidate from our left wing.
 
 @convince_srpd_rosenfeld
-choose-if: srpd_formed and not srpd_support_spd
+view-if: srpd_formed and not srpd_support_spd
 max-visits: 1
 go-to: convince_srpd_rosenfeld_success if (neorevisionist_strength + reformist_strength > left_strength + center_strength) or (neorevisionist_strength + reformist_strength + center_strength > left_strength and goerdeler_seen); convince_srpd_rosenfeld_fail if not (neorevisionist_strength + reformist_strength > left_strength + center_strength) or (neorevisionist_strength + reformist_strength + center_strength > left_strength and goerdeler_seen)
 

@@ -5,6 +5,7 @@ frequency: 1000
 max-visits: 1
 new-page: true
 on-arrival: {!
+Q.convince_kpd_seen = 0;
 Q.hitler_support_hindenburg = 0;
 Q.presidential_election_seen = 1;
 if (Q.nsdap_candidate_1932) {
@@ -359,8 +360,13 @@ if (Q.spd_campaign) {
         if (!Q.hitler_support_hindenburg && Q.nsdap_candidate_1932 == "Hitler") {
             Q.nsdap_presidential_votes += Q.kpd_normalized * 0.05;
         }
+
         if (Q.sapd_formed && Q.sapd_votes) {
-            Q.thalmann_votes += Q.sapd_normalized;
+            if (Q.sapd_support_spd) {
+                Q.spd_president_votes += Q.sapd_normalized;
+            } else {
+                Q.thalmann_votes += Q.sapd_normalized;
+            }
         }
     }
 
@@ -826,6 +832,7 @@ if (Q.z_support_spd == 1 && Q.center_reactionary_candidate_1932 && !Q.z_drop_out
 
 - @round2_convince_z: Convince the [? if z_party_name != "CVP": <span style="color: #000000;">Center</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] to switch their support to us.
 - @round2_convince_kpd: Convince the <span style="color: #700000;">**KPD**</span> to switch their support to us. 
+- @round2_convince_sapd: Convince the <span style="color: #9B2233;">**SAPD**</span> to switch their support to us. 
 - @round2_convince_srpd: Convince the <span style="color: #F4A460;">**SRPD**</span> to switch their support to us.
 - @round2_convince_ddp: Convince the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> to switch their support to us.
 - @round2_convince_lvp: Convince the <span style="color: #FFCC00;">**LVP**</span> to switch their support to us.
@@ -1126,10 +1133,43 @@ go-to: round2_menu
 
 Unfortunately, we fail to turn them away from [? if not hindenburg_run: [+ z_choice +]?][? if hindenburg_run: Hindenburg?]. [? if hindenburg_votes > spd_president_votes and hindenburg_run : Given that Hindenburg received more votes than Braun, they believe that we should turn to Hindenburg, not the other way around. ?]
 
+@round2_convince_sapd
+view-if: sapd_formed and kpd_support_spd == 0 and sapd_support_spd == 0 and not eckener_campaign
+choose-if: (spd_votes < kpd_votes or (convince_kpd_seen and not kpd_support_spd)) and kpd_relation >= 50 and spd_campaign > 0 and sapd_support_spd == 0 and not eckener_campaign
+unavailable-subtitle: [? if spd_votes >= kpd_votes and not convince_kpd_seen: The <span style="color: #9B2233;">SAPD</span> would prefer to back Braun alongside the <span style="color: #700000;">**KPD**</span> in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. ?][? if kpd_relation < 50: Our relations are not good enough. ?]
+max-visits: 1
+
+We reach out to the <span style="color: #9B2233;">SAPD</span> and ask them to back Braun in the name of <span style="color: #700000;">socialist</span> <span style="color: $c00000;">unity</span>. The <span style="color: #9B2233;">SAPD</span> is hesitant[? if kpd_leader != "Thälmann":. ?][? if kpd_leader == "Thälmann":, though with <span style="color: #700000;">Ernst Thälmann</span>'s calls for 'people's revolution' and his adoption of the <span style='color: #7A3C00;'>national-populist</span> strategy, convincing them should not be very hard. ?]
+
+- @sapd_resources: Front the resoures for a joint campaign.
+- @sapd_thalmann: Hold negotiations over dinner.
+- @round2_menu: Forget about the <span style="color: #9B2233;">SAPD</span>.
+
+@sapd_resources
+view-if: kpd_leader != "Thälmann"
+choose-if: resources >= 2
+subtitle: -2 resources
+unavailable-subtitle: Not enough resources (need 2).
+on-arrival: resources -= 2; sapd_support_spd = 1; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1;
+go-to: round2_menu
+
+Following the agreement for joint-campaigns, the <span style="color: #9B2233;">SAPD</span> now endorses Braun in the presidential election.
+
+@sapd_thalmann
+view-if: kpd_leader == "Thälmann"
+choose-if: resources >= 1
+subtitle: -1 resources
+unavailable-subtitle: Not enough resources (need 1).
+on-arrival: sapd_support_spd = 1; z_relation -= 2; ddp_relation -= 2; dvp_relation -= 2; hindenburg_angry += 10; ddp_right += 1; dvp_right += 2; ddp_cohesion -= 1; lvp_right += 1; kpd_relation -= 5; workers_sapd += 4*(1-dissent); new_middle_sapd += 4*(1-disent); unemployed_sapd += 2*(1-dissent); workers_kpd -= 4*(1-dissent); new_middle_kpd -= 4*(1-dissent); unemployed_kpd -= 2*(1-dissent);
+go-to: round2_menu
+
+The <span style="color: #9B2233;">SAPD</span> now endorses Braun in the presidential election, and has immediately started to promote itself as the true <span style="color: #c00000;">communist</span> party, ridiculing the <span style="color: #700000;">KPD</span> for their hypocrisy, accusing them of <span style="color: #700000;">social</span> <span style="color: #7A3C00;">fascism</span>.
+
 @round2_convince_kpd
 choose-if: spd_votes >= kpd_votes
 unavailable-subtitle: The <span style="color: #700000;">**KPD**</span> knows that they are more popular than us; they do not see a reason to support our candidate.
 view-if: spd_campaign > 0 and kpd_support_spd == 0 and not eckener_campaign
+on-arrival: convince_kpd_seen = 1;
 max-visits: 1
 
 The <span style="color: #700000;">**KPD**</span> is committed to supporting Ernst Thälmann. [? if (kpd_relation >= 55 and kpd_leader != "Conciliators" or kpd_relation >= 40 and kpd_leader == "Conciliators") : However, the <span style="color: #7A3C00;">Nazi</span>-Hindenburg coalition worries them enough that they are willing to be convinced to drop their campaign and support Braun. ?][? if (kpd_relation < 55 and kpd_leader != "Conciliators" or kpd_relation < 40 and kpd_leader == "Conciliators") : They do not seem willing to be convinced. ?]
